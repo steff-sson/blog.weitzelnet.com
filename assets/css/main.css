@@ -9,6 +9,8 @@
   html {
     background-color: #F7F5E5;
     color: #3C0555;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
   body {
     background-color: #F7F5E5 !important;

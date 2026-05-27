@@ -7,6 +7,10 @@ disableKinds = ["taxonomy", "term"]
   description = "Persönliche Markenseite von Stefan Weitzel – Projekte & Portfolio"
 
 [markup]
+  [markup.highlight]
+    noClasses = false
+    style = "catppuccin-latte"
+    lineNumbers = false
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true

@@ -116,61 +116,79 @@ Die Qualität kommt nicht durch langes Sitzen, sondern durch den Skill-Loop: Bau
 OpenCode läuft auf Linux, macOS und Windows. Die Installation ist eine Zeile:
 
 ```bash
-# Linux/macOS
 curl -fsSL https://opencode.ai/install.sh | bash
 ```
 
-Danach steht OpenCode im Terminal zur Verfügung. Kein Account, keine Konfiguration.
+Kein Account, keine Konfiguration.
 
-### 2. Hugo-Projekt vorbereiten
+### 2. Hugo-Projekt anlegen
 
-Du brauchst ein Hugo-Projekt. Entweder ein neues:
+Entweder neu:
 
 ```bash
 hugo new site blog --format yaml
 ```
 
-Oder du klonst dieses Blog als Startvorlage:
+Oder als Vorlage von GitHub klonen — dann sind die Skills bereits enthalten:
 
 ```bash
 git clone https://github.com/steff-sson/blog.weitzelnet.com.git blog
-```
-
-Das Repo enthält bereits die fertigen Skills.
-
-### 3. Skills aktivieren
-
-Die Skills liegen im geklonten Repo unter `.opencode/skills/`. OpenCode erkennt sie automatisch — starte OpenCode einfach im Projektverzeichnis:
-
-```bash
 cd blog
 opencode
 ```
 
-### 4. Skill starten
+Die Skills unter `.opencode/skills/` werden automatisch erkannt.
+
+### 3. Website bauen mit website-builder
 
 Sage OpenCode:
 
-> "Starte den Skill website-builder. Ich will eine persönliche Seite mit Hugo."
+> "Starte website-builder — ich will eine persönliche Seite."
 
-Der Skill durchläuft dann automatisch:
+Der Skill durchläuft: Hugo-Struktur anlegen → Tailwind konfigurieren → Layout vorschlagen → Screenshots erstellen → Review durchführen → verbessern. Solange, bis es passt. Du entscheidest, der Skill arbeitet.
 
-- Hugo-Struktur anlegen
-- Tailwind CSS konfigurieren  
-- Erste Layout-Vorschläge machen
-- Screenshots erstellen
-- Review durchführen
-- Verbessern — wiederholen
+### 4. Logo erstellen mit logo (optional)
 
-Du entscheidest, der Skill arbeitet.
+Kein Logo nötig, aber gewünscht? Einfach:
 
-### 5. Logo designt der Skill logo
+> "Starte logo — ich brauche ein Icon für mein Projekt."
 
-Der gleiche Ablauf für das Branding:
+Der Skill generiert Varianten, prüft sie per Screenshot und iteriert. 19 Runden sind normal.
 
-> "Starte den Skill logo. Ich brauche ein Icon für [dein Projekt]."
+### 5. Veröffentlichen
 
-Auch hier: Varianten, Screenshots, Review, Iteration — alles automatisch.
+Hugo baut aus allen Dateien einen statischen HTML-Ordner:
+
+```
+blog/public/
+```
+
+Dieser Ordner enthält die komplette Website — keine Datenbank, kein PHP, kein JavaScript-Framework. Einfach HTML, CSS und Bilder.
+
+Den Ordner `public/` kann man auf jeden beliebigen Webserver hochladen. Welche Anforderungen muss ein Hoster erfüllen?
+
+- Statische HTML-Dateien ausliefern können (jeder Hoster kann das)
+- Keine Datenbank, kein PHP, kein Node.js
+- Ein FTP-Zugang oder SCP reicht
+- Kosten: ab 0 € (GitHub Pages, Netlify) bis ~5 €/Monat (eigener VPS)
+
+Der einfachste Weg:
+
+```bash
+rsync -avz public/ benutzer@server:/verzeichnis/zum/ziel
+```
+
+Fertig. Die Seite ist live.
+
+---
+
+## So geht's weiter
+
+Der hier beschriebene Workflow — OpenCode + Skills + Hugo — funktioniert auf jedem Rechner. Website bauen, per rsync hochladen, fertig.
+
+Für den nächsten Schritt gibt es eine Erweiterung: Das Ganze läuft auch über GitHub mit einer CI/CD-Pipeline und Webhook. Push auf main, Server baut neu, Seite ist live. Kein manuelles Hochladen mehr.
+
+Dazu folgt später ein eigener Blog-Eintrag.
 
 ---
 

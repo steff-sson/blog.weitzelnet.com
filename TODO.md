@@ -2,7 +2,7 @@
 
 ## Vor dem Launch
 
-- [ ] E-Mail-Alias in `layouts/partials/footer.html`, `content/impressum.md`, `content/datenschutz.md` ersetzen
+- [x] E-Mail-Alias in `layouts/partials/footer.html`, `content/impressum.md`, `content/datenschutz.md` ersetzen
 - [ ] Deployment auf Server einrichten (`./deployment/setup.sh` ausführen, Dateien kopieren)
 - [ ] Logo entwickeln → `static/img/logo.svg` + `static/img/og-image.jpg`
 - [ ] Hero-Claim in `content/_index.md` anpassen (`hero.claim`)
@@ -10,7 +10,7 @@
 
 ## Inhalte verfeinern
 
-- [ ] Vorstellungstext aus `Hintergrund/wwwweitzelnetcom.md` in `content/_index.md`-Body übernehmen
+- [x] Vorstellungstext aus `Hintergrund/wwwweitzelnetcom.md` in `content/_index.md`-Body übernehmen
 - [ ] Projekttexte (csv2md, html2md-flask, taunus3, ai-development) finalisieren
 
 ## Nach dem Launch

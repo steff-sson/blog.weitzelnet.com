@@ -198,4 +198,4 @@ Die Skills arbeiten heute schon selbstständig. Was noch fehlt, sind zwei Dinge:
 
 **Automatische Überschriften und Teaser.** Der Logo-Skill kann heute schon 19 Varianten durchrechnen bis ein Design passt. Der nächste Skill könnte das Gleiche für Blog-Posts machen: Aus einem Rohtext drei Überschriften-Varianten generieren, zwei Teaser-Formate vorschlagen und die beste Kombination per Review-Loop ermitteln. Ein Skill fürs Schreiben also — nicht fürs Layout.
 
-**Automatisches Deployment via GitHub.** Der hier beschriebene Workflow funktioniert auf jedem Rechner. Wer es bequemer will: Das Ganze läuft auch über GitHub mit einer CI/CD-Pipeline und Webhook. Push auf main, Server baut neu, Seite ist live. Kein manuelles Hochladen mehr. Dazu folgt später ein eigener Blog-Eintrag.
+**Automatisches Deployment.** Der hier beschriebene Workflow funktioniert auf jedem Rechner. Wer es bequemer will: Das Ganze läuft auch automatisch über eine CI/CD-Pipeline. Push auf main, Server baut neu, Seite ist live. Kein manuelles Hochladen mehr. Dazu folgt später ein eigener Blog-Eintrag.

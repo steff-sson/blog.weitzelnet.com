@@ -1,56 +1,49 @@
 ---
 title: "46 Container, 0 Ausfälle — warum ich eigene Server betreibe"
 date: 2026-07-01
-draft: false
-description: "7 Docker-Stacks, 46 Container, eigener Server. Kein AWS, kein Azure. Warum ich mich bewusst gegen die Cloud entschieden habe."
+draft: true
+description: "Eigene Server sind teuer, kompliziert und unsicher? Meine Erfahrung sagt das Gegenteil."
+tags:
+  - kommentar
 ---
 
-Letztes Jahr saß ich vor der Cloud-Rechnung und dachte: Wofür zahle ich eigentlich?
+Ich betreibe 46 Container auf einem eigenen Server. Seit über einem Jahr kein Ausfall. Kein AWS, kein Azure, kein Hetzner, kein Cloudflare. Ein Rechner im Rack, null Ausfallzeit.
 
-## Mein Weg
+Die meisten denken: Eigene Server sind teuer, kompliziert und unsicher. Meine Erfahrung sagt das Gegenteil. Sieben Docker-Stacks, sieben Aufgabenbereiche, ein Rechner – und ich habe mehr Kontrolle als je zuvor in der Cloud.
 
-Stack für Stack umgezogen: admin, ai, cloud, media, paperless, smart, www. Jeder Stack ein `docker-compose.yml`. Kein Kubernetes, kein Over-Engineering.
+## Wie ich dazu kam
 
-Angefangen mit Admin-Diensten (SWAG, Authelia, CrowdSec), dann AI (Ollama, Open WebUI), Cloud (Nextcloud, Vaultwarden), Media (Jellyfin, Sonarr, Radarr), Smart Home (Home Assistant, ESPHome), Paperless (Paperless-ngx) und zuletzt die Web-Services (Blog, Docsify).
+Letztes Jahr saß ich vor einer Cloud-Rechnung und dachte: Wofür zahle ich eigentlich? Ein paar virtuelle Server, ein paar Managed-Dienste, ein bisschen Speicher. Plötzlich kostet ein einfacher Blog mehr im Monat als mein Strom. Das konnte nicht sein.
 
-## Tech-Doku
+Also habe ich angefangen, Stack für Stack umzuziehen. Admin-Dienste als erstes: SWAG als Reverse Proxy, Authelia für Login, CrowdSec für Sicherheit. Dann AI: Ollama für lokale Sprachmodelle, Open WebUI als Benutzeroberfläche. Cloud-Dienste: Nextcloud für Dateien, Vaultwarden für Passwörter. Media: Jellyfin für Filme, Sonarr und Radarr für Verwaltung. Smart Home: Home Assistant und ESPHome für Hausautomation. Paperless für Dokumente. Und zuletzt die Web-Sachen: Blog und Docsify.
 
-Die Verzeichnisstruktur:
+Sieben Stacks, jeder ein Docker-Compose-File. Kein Kubernetes, kein Over-Engineering. Einfach Dinge, die funktionieren und die ich durchschaue.
+
+## Drei Argumente für eigene Server
+
+**Erstens: Kosten.** Meine Cloud-Rechnung war monatlich im dreistelligen Bereich. Ein gebrauchter Server kostet einmalig das, was ich vorher in zwei Jahren ausgegeben habe. Ja, Strom kostet auch. Und hin und wieder eine SSD. Aber selbst mit Ersatzteilen bin ich unterm Strich günstiger. Die Rechnung kommt einmal, nicht jeden Monat.
+
+**Zweitens: Kontrolle.** Ich entscheide, welche Dienste laufen, welche Version und wann sie aktualisiert werden. Kein Anbieter, der über Nacht die Preisstruktur ändert. Kein API-Key, der plötzlich abläuft. Kein "diesen Port haben wir gesperrt". Wenn ich einen Dienst brauche, installiere ich ihn. Ohne Ticket, ohne Freigabe, ohne Woche Wartezeit.
+
+**Drittens: Zuverlässigkeit.** 46 Container klingt nach viel. Ist es aber nicht. Jeder Stack ist gekapselt. Wenn ein Dienst kaputt geht, betrifft es nur diesen einen Stack. Keine Kettenreaktion, kein Domino-Effekt. Die Ausfälle, die ich in der Cloud hatte, waren häufiger als die auf meinem Rechner. Ein Server, den ich kenne, ist stabiler als eine Infrastruktur, die ich nicht sehe.
+
+## Die andere Seite
+
+Klar, Cloud ist skalierbar. Ein Knopfdruck, und ich habe zehn Rechner mehr. Bei mir muss ich Hardware kaufen, einbauen, verkabeln. Und Wartung macht nicht der Anbieter, sondern ich. Das ist ein valider Punkt.
+
+Aber für den Alltag eines Einzelbetreibers zählt Skalierung nicht. Was zählt, ist ein stabiler Dienst, den ich durchschaue. Ich kann jeden Container auf meinem Server erklären. Ich weiß, welche Logs wo liegen, wie ich ihn neustarte und was passiert, wenn er abstürzt. In der Cloud wüsste ich nicht mal, auf welchem Rechner mein Blog gerade läuft.
+
+## Fazit
+
+Eigene Server sind nicht mehr Arbeit. Sie sind mehr Kontrolle. Und Kontrolle ist der Grund, warum ich nachts ruhig schlafe.
+
+Wer in der Cloud startet, sollte wissen: Es geht auch ohne. Vielleicht sogar besser.
 
 ```
-~/docker/
-  admin/       SWAG, Authelia, CrowdSec
-  ai/          Ollama, Open WebUI
-  cloud/       Nextcloud, Vaultwarden
-  media/       Jellyfin, Sonarr, Radarr
-  smart/       Home Assistant, ESPHome
-  paperless/   Paperless-ngx
-  www/         Blog, Docsify
+| Skill | Zweck | Lizenz |
+|-------|-------|--------|
+| blog-builder | Blog-Posts aus Vault-Projektnotizen | MIT |
 ```
 
-Nicht-Docker-Dienste laufen als systemd-Unit. Das Webhook-Pattern sieht so aus:
-
-```
-[Unit]
-Description=GitHub Webhook Server
-After=network.target
-
-[Service]
-Type=simple
-User=[BENUTZER]
-ExecStart=/usr/bin/webhook -hooks [WEBHOOK-PFAD]/hooks.json -port 9002
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-```
-
-## Retro
-
-Weniger Arbeit als befürchtet. Eigene Server bedeuten nicht mehr Arbeit, sondern mehr Kontrolle. Die Backup-Strategie (btrfs + Duplicati → Strato Cloud) ist solide — die kriegt einen eigenen Post.
-
-## Next
-
-Ein Monitoring-Dashboard (Uptime-Kuma oder Eigenbau). Keine KI, keine Spielereien — einfache Lösungen, die funktionieren.
-
-Repo: [github.com/steff-sson](https://github.com/steff-sson) — [blog-builder](https://github.com/steff-sson/blog-builder) (Deployment-Skill)
+→ [github.com/steff-sson/blog.weitzelnet.com](https://github.com/steff-sson/blog.weitzelnet.com)
+→ [github.com/steff-sson/blog-builder](https://github.com/steff-sson/blog-builder)

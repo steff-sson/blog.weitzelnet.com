@@ -29,11 +29,13 @@ fi
 
 echo ""
 echo "=== Zusammenfassung ==="
+TAILWIND="$REPO_DIR/tailwindcss-linux-x64"
 echo "Repository:        $REPO_DIR"
 echo "Webroot:           $WEB_DIR"
 echo "Webhook-Verz.:     $HOOK_DIR"
 echo "Benutzer:          $SVC_USER"
 echo "Domain:            $DOMAIN"
+echo "Tailwind-Pfad:     $TAILWIND"
 echo "Webhook-Secret:    $HOOK_SECRET"
 echo "Geheimer Pfad:     $SECRET_PATH"
 echo ""
@@ -56,31 +58,33 @@ WEB_DIR="[WWW-PFAD]"
 LOG="[WEBHOOK-PFAD]/deploy.log"
 DOMAIN="[DOMAIN]"
 
-command -v git >/dev/null 2>&1  || { echo "FEHLER: git nicht gefunden" >&2; exit 1; }
-command -v node >/dev/null 2>&1 || { echo "FEHLER: node nicht gefunden" >&2; exit 1; }
-command -v npm >/dev/null 2>&1  || { echo "FEHLER: npm nicht gefunden" >&2; exit 1; }
-command -v hugo >/dev/null 2>&1 || { echo "FEHLER: hugo nicht gefunden" >&2; exit 1; }
+command -v git >/dev/null 2>&1         || { echo "FEHLER: git nicht gefunden" >&2; exit 1; }
+TAILWIND="[TAILWIND-PFAD]"
+test -x "$TAILWIND" || { echo "FEHLER: tailwindcss nicht gefunden unter $TAILWIND" >&2; exit 1; }
+command -v hugo >/dev/null 2>&1        || { echo "FEHLER: hugo nicht gefunden" >&2; exit 1; }
 
 echo "$(date): Deploy gestartet" >> "$LOG"
 
 cd "$REPO_DIR"
 git pull origin main >> "$LOG" 2>&1
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+"$TAILWIND" -i ./assets/css/main.css -o ./static/css/main.css --minify >> "$LOG" 2>&1
 
-npm install >> "$LOG" 2>&1
-npm run build:css >> "$LOG" 2>&1
+hugo --minify --buildFuture -d "$WEB_DIR" --baseURL "https://$DOMAIN" >> "$LOG" 2>&1
 
-hugo --minify -d "$WEB_DIR" --baseURL "https://$DOMAIN" >> "$LOG" 2>&1
-
-echo "$(date): Deploy erfolgreich" >> "$LOG"
+if [ -f "$WEB_DIR/index.html" ]; then
+  echo "$(date): Deploy erfolgreich" >> "$LOG"
+else
+  echo "$(date): FEHLER — Hugo hat kein index.html gebaut" >> "$LOG"
+  exit 1
+fi
 SCRIPT
 
 sed -i "s|\[REPO-PFAD\]|$REPO_DIR|g" "$OUTDIR/deploy.sh"
 sed -i "s|\[WWW-PFAD\]|$WEB_DIR|g" "$OUTDIR/deploy.sh"
 sed -i "s|\[WEBHOOK-PFAD\]|$HOOK_DIR|g" "$OUTDIR/deploy.sh"
 sed -i "s|\[DOMAIN\]|$DOMAIN|g" "$OUTDIR/deploy.sh"
+sed -i "s|\[TAILWIND-PFAD\]|$TAILWIND|g" "$OUTDIR/deploy.sh"
 chmod +x "$OUTDIR/deploy.sh"
 
 # ------------------------------------------------------------------
@@ -135,7 +139,7 @@ After=network.target
 Type=simple
 User=[BENUTZER]
 WorkingDirectory=[WEBHOOK-PFAD]
-ExecStart=/usr/bin/webhook -hooks [WEBHOOK-PFAD]/hooks.json -verbose -port 9000
+ExecStart=/usr/bin/webhook -hooks [WEBHOOK-PFAD]/hooks.json -verbose -port 9001
 Restart=always
 StandardOutput=journal
 StandardError=journal
@@ -152,7 +156,7 @@ sed -i "s|\[BENUTZER\]|$SVC_USER|g" "$OUTDIR/webhook.service"
 # ------------------------------------------------------------------
 cat > "$OUTDIR/nginx-location.conf" << 'NGINX'
 location /webhook-[GEHEIMER-PFAD]/ {
-    proxy_pass http://127.0.0.1:9000/hooks/deploy-blog;
+    proxy_pass http://127.0.0.1:9001/hooks/deploy-blog;
     proxy_set_header Host $host;
     proxy_set_header X-Hub-Signature-256 $http_x_hub_signature_256;
 }

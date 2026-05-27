@@ -1,0 +1,3 @@
+{{- $email := .Get "email" | default "" -}}
+{{- $text := .Get "text" | default $email -}}
+{{- partial "email-link" (dict "email" $email "text" $text) -}}

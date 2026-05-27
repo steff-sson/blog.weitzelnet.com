@@ -11,6 +11,8 @@ tech_stack:
   - Gunicorn
   - systemd
 ki_hinweis: true
+ergebnis: "87 Kleingärten · seit 2024 Produktivbetrieb"
+warum: "Papierformulare, handschriftlich ausgefüllt, jahrelang abgeheftet. Ein Kleingartenverein bat mich, das zu digitalisieren. Von der Anforderungsanalyse bis zum Systemd-Service – ein echtes Full-Stack-Projekt mit direktem Nutzen für Menschen."
 ---
 
 **taunus3-gartenbegehung** ist ein Full-Stack-Formular zur Dateneingabe von Gartenbegehungen, entwickelt für den Kleingartenverein Taunusgärten Anlage 3 e.V.

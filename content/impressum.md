@@ -8,7 +8,7 @@ draft: false
 
 Stefan Weitzel
 
-E-Mail: [E-MAIL-ALIAS – bitte einsetzen]
+E-Mail: {{< email email="webmaster@weitzelnet.com" text="E-Mail senden" >}}
 
 ## Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV
 

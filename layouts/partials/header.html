@@ -1,7 +1,11 @@
-<header class="max-w-5xl mx-auto px-4 py-6 flex items-center justify-between">
-  <a href="/" class="text-xl font-bold tracking-tight text-gray-900">Weitzelnet</a>
-  <nav class="flex gap-4 text-sm">
-    <a href="/impressum/" class="text-gray-500 hover:text-primary">Impressum</a>
-    <a href="/datenschutz/" class="text-gray-500 hover:text-primary">Datenschutz</a>
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out">
+  <div class="max-w-5xl mx-auto px-4 py-6 flex items-center justify-between">
+  <a href="/" class="no-underline">
+    <img src="/img/logo.svg" alt="Weitzelnet" class="h-10">
+  </a>
+  <nav class="flex items-center gap-6 text-base">
+    <a href="/blog/" class="text-stone-600 hover:text-accent transition-all duration-200 no-underline py-2 underline-offset-4 decoration-accent/50 hover:underline">Blog</a>
+    {{ partial "email-link" (dict "email" "webmaster@weitzelnet.com" "text" "Kontakt" "class" "text-stone-600 hover:text-accent transition-all duration-200 no-underline py-2 underline-offset-4 decoration-accent/50 hover:underline") }}
   </nav>
+</div>
 </header>

@@ -9,6 +9,8 @@ tech_stack:
   - Hugo
   - Git
 ki_hinweis: true
+ergebnis: "Mein täglicher Workflow seit 2026"
+warum: "KI-Tools kommen und gehen. Ich wollte einen Workflow, der bleibt: lokal gehostet, sicher, reproduzierbar. librechat für Exploration, opencode fürs Bauen – das ist meine tägliche Entwicklungsumgebung geworden."
 ---
 
 **AI-Development** ist mein persönlicher Workflow für KI-gestützte Softwareentwicklung: eine Kombination aus librechat und opencode, die mir erlaubt, Projekte effizient zu planen, zu entwickeln und zu deployen.

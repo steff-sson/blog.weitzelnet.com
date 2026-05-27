@@ -8,6 +8,8 @@ tech_stack:
   - systemd
   - CSV
 ki_hinweis: true
+ergebnis: "8 Monate im Einsatz · läuft als systemd-Timer"
+warum: "CSV-Daten landen überall – in Mails, auf Servern, in APIs. Ich brauchte ein Werkzeug, das ohne manuelles Copy-Paste strukturierte Markdown-Ausgaben erzeugt. Kein GUI, kein SaaS, nur CLI."
 ---
 
 **csv2md** ist ein Python-CLI-Tool zur Extraktion einer CSV-Spalte und Export als Markdown-Datei.

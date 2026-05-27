@@ -1,0 +1,13 @@
+{{ define "main" }}
+<article class="max-w-3xl mx-auto px-4 py-section animate-in">
+  <div class="flex items-center gap-3 text-xs font-mono text-stone-400 mb-6">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2. Januar 2006" }}</time>
+    <span>·</span>
+    <span>{{ .ReadingTime }} Min</span>
+  </div>
+  <h1 class="text-heading-1 mb-8">{{ .Title }}</h1>
+  <div class="text-body text-stone-600 leading-relaxed max-w-prose space-y-4">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="scroll-smooth" style="background-color: #F7F5E5; color: #3C0555;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
   <title>{{ .Title }} — Weitzelnet</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <meta property="og:title" content="{{ .Title }} — Weitzelnet">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
-  <meta property="og:image" content="{{ .Site.BaseURL }}img/og-image.jpg">
+  <meta property="og:image" content="{{ .Site.BaseURL }}img/og-image.svg">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
-  <link rel="icon" type="image/x-icon" href="{{ "favicon.ico" | relURL }}">
+  <link rel="icon" type="image/svg+xml" href="{{ "img/favicon.svg" | relURL }}">
+  <script src="{{ "js/main.js" | relURL }}" defer></script>
 </head>
 <body>
   {{ partial "header.html" . }}

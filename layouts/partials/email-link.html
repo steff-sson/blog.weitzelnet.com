@@ -1,0 +1,10 @@
+{{- $email := .email | default "" -}}
+{{- $text := .text | default $email -}}
+{{- $class := .class | default "" -}}
+{{- $e := $email | replaceRE "@" "&#64;" | replaceRE "\\." "&#46;" -}}
+{{- $t := $text | replaceRE "@" "&#64;" | replaceRE "\\." "&#46;" -}}
+{{- if $class -}}
+  {{- printf `<a class="%s" href="mailto:%s">%s</a>` $class $e $t | safeHTML -}}
+{{- else -}}
+  {{- printf `<a href="mailto:%s">%s</a>` $e $t | safeHTML -}}
+{{- end -}}

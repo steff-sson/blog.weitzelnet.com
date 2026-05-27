@@ -180,18 +180,6 @@ rsync -avz public/ benutzer@server:/verzeichnis/zum/ziel
 
 Fertig. Die Seite ist live.
 
----
-
-## So geht's weiter
-
-Der hier beschriebene Workflow — OpenCode + Skills + Hugo — funktioniert auf jedem Rechner. Website bauen, per rsync hochladen, fertig.
-
-Für den nächsten Schritt gibt es eine Erweiterung: Das Ganze läuft auch über GitHub mit einer CI/CD-Pipeline und Webhook. Push auf main, Server baut neu, Seite ist live. Kein manuelles Hochladen mehr.
-
-Dazu folgt später ein eigener Blog-Eintrag.
-
----
-
 **Alle Skills sind MIT-lizenziert.** Du darfst sie kopieren, anpassen und für eigene Projekte nutzen.
 
 | Skill | Zweck | Fundort |
@@ -209,3 +197,5 @@ Die Skills arbeiten heute schon selbstständig. Was noch fehlt, sind zwei Dinge:
 **Versionierte Skill-Bibliothek.** Aktuell liegen die Skills lokal und werden von Hand aktualisiert. Ein Skill, der sich selbst aus GitHub updated — oder ein Verzeichnis mit mehreren Versionen — wäre der nächste Schritt. So könnte man zwischen "Stabil" und "Experimentell" wählen.
 
 **Automatische Überschriften und Teaser.** Der Logo-Skill kann heute schon 19 Varianten durchrechnen bis ein Design passt. Der nächste Skill könnte das Gleiche für Blog-Posts machen: Aus einem Rohtext drei Überschriften-Varianten generieren, zwei Teaser-Formate vorschlagen und die beste Kombination per Review-Loop ermitteln. Ein Skill fürs Schreiben also — nicht fürs Layout.
+
+**Automatisches Deployment via GitHub.** Der hier beschriebene Workflow funktioniert auf jedem Rechner. Wer es bequemer will: Das Ganze läuft auch über GitHub mit einer CI/CD-Pipeline und Webhook. Push auf main, Server baut neu, Seite ist live. Kein manuelles Hochladen mehr. Dazu folgt später ein eigener Blog-Eintrag.

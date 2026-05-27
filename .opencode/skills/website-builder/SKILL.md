@@ -1,6 +1,8 @@
 ---
 name: website-builder
 description: Generischer Hugo+Tailwind-Website-Builder mit visuellem Review. Erkennt Hugo-Projekte, baut Content+Layouts, screenshotet via Playwright MCP, reviewed via vision-reviewer Subagent, iteriert.
+license: MIT
+compatibility: opencode
 ---
 
 # website-builder

@@ -8,15 +8,6 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
 
-// Force light mode
-(function() {
-  if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    var s = document.createElement('style');
-    s.textContent = 'html,body,main,section,header,footer,div{background-color:#F7F5E5!important;color:#3C0555!important}';
-    document.head.appendChild(s);
-  }
-})();
-
 // Sticky header
 const header = document.getElementById('site-header');
 if (header) {

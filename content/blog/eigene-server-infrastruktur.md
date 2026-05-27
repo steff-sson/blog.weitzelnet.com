@@ -2,27 +2,55 @@
 title: "46 Container, 0 Ausfälle — warum ich eigene Server betreibe"
 date: 2026-07-01
 draft: false
-description: "7 Docker-Stacks, 46 Container, eigener Server. Kein AWS, kein Azure. Warum ich mich bewusst gegen die Cloud entschieden habe — und was das mit Kontrolle, Kosten und Datenschutz zu tun hat."
+description: "7 Docker-Stacks, 46 Container, eigener Server. Kein AWS, kein Azure. Warum ich mich bewusst gegen die Cloud entschieden habe."
 ---
 
-Letztes Jahr saß ich vor der Cloud-Rechnung und dachte: Wofür zahle ich eigentlich? Die Server liefen. Aber unklare Datenpfade, intransparente Preise – ich fühlte mich wie ein Mieter auf fremdem Grund.
+Letztes Jahr saß ich vor der Cloud-Rechnung und dachte: Wofür zahle ich eigentlich?
 
-Also zog ich Stack für Stack um. Admin zuerst, dann AI, Cloud, Media, Smart Home, Paperless, zuletzt die Web-Services. Jeder Stack ein eigenes Projekt, immer dann wenn eh eine Verlängerung anstand.
+## Mein Weg
 
-Heute laufen 46 Container auf einem Server. Fixe Kosten. DSGVO-konform. Kein AWS, kein Azure. Und das Verrückte: In über einem Jahr kein ungeplanter Ausfall.
+Stack für Stack umgezogen: admin, ai, cloud, media, paperless, smart, www. Jeder Stack ein `docker-compose.yml`. Kein Kubernetes, kein Over-Engineering.
 
-War das kompliziert? Nein, nur anders. Statt Klick-Menüs: Docker-Compose und systemd. Statt API: SSH. Am Ende fühlt es sich nicht nach mehr Arbeit an – sondern nach mehr Kontrolle.
+Angefangen mit Admin-Diensten (SWAG, Authelia, CrowdSec), dann AI (Ollama, Open WebUI), Cloud (Nextcloud, Vaultwarden), Media (Jellyfin, Sonarr, Radarr), Smart Home (Home Assistant, ESPHome), Paperless (Paperless-ngx) und zuletzt die Web-Services (Blog, Docsify).
 
-Eigene Server sind kein Rückschritt. Sie sind die Entscheidung, Herr seiner Infrastruktur zu sein. Das gibt mir keine Cloud der Welt.
+## Tech-Doku
 
-## Und so kannst du das auch bauen
+Die Verzeichnisstruktur:
 
-**Was ich gelernt habe:** Nicht alles auf einmal umziehen. Ein Stack pro Monat, immer wenn eine Verlängerung ansteht. So bleibt es überschaubar und jedes Teil funktioniert, bevor das nächste dran ist.
+```
+~/docker/
+  admin/       SWAG, Authelia, CrowdSec
+  ai/          Ollama, Open WebUI
+  cloud/       Nextcloud, Vaultwarden
+  media/       Jellyfin, Sonarr, Radarr
+  smart/       Home Assistant, ESPHome
+  paperless/   Paperless-ngx
+  www/         Blog, Docsify
+```
 
-**Der Tech-Stack:**
-- **Ein Server** (Arch Linux) — reicht für 46 Container
-- **Docker + docker-compose** — jeder Stack in eigener Compose-Datei
-- **SWAG (nginx)** — Reverse-Proxy mit Authelia + CrowdSec
-- **systemd** — für Nicht-Docker-Dienste (opencode, Webhook)
+Nicht-Docker-Dienste laufen als systemd-Unit. Das Webhook-Pattern sieht so aus:
 
-**Was ich anders machen würde:** Früher anfangen. Der Umzug hat sich jedes mal einfacher angefühlt als ich dachte. Die Angst vor eigener Infrastruktur ist größer als die Arbeit – die Arbeit ist überschaubar, die Kontrolle danach ist es wert.
+```
+[Unit]
+Description=GitHub Webhook Server
+After=network.target
+
+[Service]
+Type=simple
+User=[BENUTZER]
+ExecStart=/usr/bin/webhook -hooks [WEBHOOK-PFAD]/hooks.json -port 9002
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+## Retro
+
+Weniger Arbeit als befürchtet. Eigene Server bedeuten nicht mehr Arbeit, sondern mehr Kontrolle. Die Backup-Strategie (btrfs + Duplicati → Strato Cloud) ist solide — die kriegt einen eigenen Post.
+
+## Next
+
+Ein Monitoring-Dashboard (Uptime-Kuma oder Eigenbau). Keine KI, keine Spielereien — einfache Lösungen, die funktionieren.
+
+Repo: [github.com/steff-sson](https://github.com/steff-sson) — [blog-builder](https://github.com/steff-sson/blog-builder) (Deployment-Skill)

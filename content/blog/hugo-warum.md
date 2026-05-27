@@ -1,35 +1,75 @@
 ---
-title: "Static Sites ohne Node.js — mein Stack für 2026"
+title: "Hugo ohne Node.js — mein Deployment-Workflow"
 date: 2026-05-12
 draft: false
-description: "Ich brauchte einen Blog. Ohne Tracking, ohne Cookie-Banner, ohne Wartung. Am Ende war Hugo die richtige Wahl — aber der Weg dahin war eine Frage der Haltung, nicht der Technik."
+description: "Ich brauchte einen Blog. Kein Tracking, kein Cookie-Banner, keine Wartung. Zwei Binaries, ein Server, kein Node."
 ---
 
 Ich brauchte einen Blog. Kein Tracking, kein Cookie-Banner, keine Wartung. Einfach schreiben, veröffentlichen, fertig.
 
-Klingt einfach. Aber jede Plattform wollte entweder meine Daten, mein Geld oder meine Zeit für Wartung. Also hab ich mich gefragt: Was brauche ich wirklich?
+## Mein Weg
 
-Die Antwort war Hugo. Ein Binary, kein Node, kein Docker. Ich hab genug Container am Laufen (7 Stacks, 30+ Services), ich will nicht noch einen bauen, nur um HTML zu generieren.
+Hugo gegen Astro, gegen Eleventy. Am Ende zählte nur eins: Single-Binary-Philosophie. Hugo ist ein Binary, Tailwind ein Binary. Kein Node, kein npm, kein Docker-Container, nur um HTML zu bauen.
 
-Deployment: Push auf `main`, mein Server pullt und baut. Kein GitHub Actions, kein externer Dienst.
+Deployment: GitHub-Webhook statt CI-Service. Push auf main, Server pullt, Server baut, Server deployed. Kein GitHub Actions, kein Netlify, kein Vercel.
 
-## Warum nicht was anderes?
+## Tech-Doku
 
-Weil ich keine Plattform will, die mir entweder mein Geld, meine Daten oder meine Zeit für Updates abnimmt. Ich hab Node nicht auf meinem Server und das bleibt so. Hugo denkt in Markdown und Content-Ordnern – das passt zu mir.
+Dein Deployment-Script — `deploy.sh`:
 
-## Was bleibt
+```bash
+#!/bin/bash
+set -e
 
-Die Seite lädt in unter einer Sekunde, hat kein Tracking, keinen Cookie-Banner, keine Runtime-Dependencies. Ich muss an nichts denken. Das ist die Art von Technik, die auch in 5 Jahren noch läuft.
+REPO_DIR="[BLOG-REPO]"
+WEB_DIR="[WWW-PFAD]"
+LOG="[LOG-PFAD]/deploy.log"
+DOMAIN="[DOMAIN]"
 
-## Und so kannst du das auch bauen
+cd "$REPO_DIR"
+git pull origin main
+tailwindcss -i ./assets/css/main.css -o ./static/css/main.css --minify
+hugo --minify --buildFuture -d "$WEB_DIR" --baseURL "https://$DOMAIN"
 
-**Was ich gelernt habe:** Die beste Technik ist die, die du vergessen kannst. Hugo + Tailwind Standalone sind zwei Binaries, die seit Monaten laufen ohne dass ich sie einmal anfassen musste. Kein Update, kein Patch, kein Security-Alert. Das ist für mich "richtige" Infrastruktur.
+if [ -f "$WEB_DIR/index.html" ]; then
+  echo "$(date): Deploy erfolgreich" >> "$LOG"
+else
+  echo "$(date): FEHLER — Hugo hat kein index.html gebaut" >> "$LOG"
+  exit 1
+fi
+```
 
-**Der Tech-Stack:**
-- **Hugo** — ein Binary, kein Node, kein Docker
-- **Tailwind CSS Standalone** — CLI-Binary, kein npm
-- **Git-Webhook** — Push auf main, Server baut neu
-- **SWAG (nginx)** — serviert statische Dateien
-- **systemd** — ein Timer für den Webhook, fertig
+SWAG nginx config für statische Auslieferung:
 
-**Das kannst du dir schenken:** GitHub Actions, Netlify, Vercel, Cloudflare Pages, Cookie-Banner, Tracking-Script, Build-Orchester. Mein Blog hat nichts davon – und läuft besser.
+```nginx
+server {
+  listen 443 ssl;
+  listen [::]:443 ssl;
+  http2 on;
+
+  root /config/www/blog;
+  index index.html;
+
+  server_name [DOMAIN];
+
+  include /config/nginx/ssl.conf;
+  include /config/nginx/robots-allow.conf;
+
+  location / {
+    try_files $uri $uri/ =404;
+  }
+}
+```
+
+## Retro
+
+Kein `node_modules`-Albtraum. Kein Update-Stress. Kein Build-Orchester. Zwei Binaries, die seit Monaten laufen, ohne dass ich sie einmal anfassen musste.
+
+## Next
+
+RSS-Feed — Hugo built-in, drei Zeilen Config. Und eine Newsletter-Anbindung.
+
+---
+
+→ github.com/steff-sson/blog.weitzelnet.com (deployment/setup.sh erzeugt alle Configs)
+→ github.com/steff-sson/blog-builder (Skill für neue Blog-Posts)

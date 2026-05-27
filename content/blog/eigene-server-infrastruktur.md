@@ -39,11 +39,5 @@ Eigene Server sind nicht mehr Arbeit. Sie sind mehr Kontrolle. Und Kontrolle ist
 
 Wer in der Cloud startet, sollte wissen: Es geht auch ohne. Vielleicht sogar besser.
 
-```
-| Skill | Zweck | Lizenz |
-|-------|-------|--------|
-| blog-builder | Blog-Posts aus Vault-Projektnotizen | MIT |
-```
-
 → [github.com/steff-sson/blog.weitzelnet.com](https://github.com/steff-sson/blog.weitzelnet.com)
 → [github.com/steff-sson/blog-builder](https://github.com/steff-sson/blog-builder)

@@ -1,7 +1,7 @@
 ---
 title: "46 Container, 0 Ausfälle — warum ich eigene Server betreibe"
 date: 2026-07-01
-draft: true
+draft: false
 description: "Eigene Server sind teuer, kompliziert und unsicher? Meine Erfahrung sagt das Gegenteil."
 tags:
   - kommentar

@@ -7,17 +7,25 @@ tags:
   - kommentar
 ---
 
-Kennst du das Gefühl, wenn ein Tool so einfach ist, dass du vergisst, dass es da ist? Hugo ist dieses Tool. Aber das ist kein Bequemlichkeits-Feature. Die Single-Binary-Philosophie von Hugo – ein Programm, alles drin, keine Dependencies – ist eine architektonische Entscheidung. Eine, die CI/CD-Pipelines radikal vereinfacht. Und was für CI/CD gilt, gilt erst recht für KI-Pipelines.
+Ich will eine einfache, moderne Webseite. Kein Schnick-Schnack. Kein Cookie-Banner, kein Tracking, kein Kontaktformular, das nur Spam sammelt. Einfach schreiben, veröffentlichen, fertig.
 
-Die meisten KI-Workflows scheitern nicht am Modell. Sie scheitern an der Infrastruktur drumherum.
+WordPress war lange die erste Antwort. Aber WordPress heißt: zwanzig Plugins, tausend Themes, ständige Updates. Für eine Webseite, die nur Inhalte ausliefern soll, ist das zu viel.
+
+Grav war einen Versuch wert. Aber das Template-System hat mich aufgehalten. Eine halbe Stunde nur, um das Menü zu verschieben. Für Leute ohne PHP-Kenntnisse ist Grav eine Sackgasse.
+
+KI-Website-Bauer klingen verlockend. Dem Modell sagen, was man will, und es baut. In der Praxis halluziniert es Komponenten, die es nicht gibt. Ich muss den Output jedes Mal reviewen. Das ist kein Workflow, das ist Korrekturlesen.
+
+Dann kam Hugo.
+
+Ein Programm. Kein PHP, kein Node, keine Datenbank. Content in einfachem Text, Ausgabe als fertige HTML-Seiten. Hugo ist kein Framework im klassischen Sinne. Es ist ein Binary, das einmal läuft und fertig ist. Deshalb eignet es sich perfekt für Pipelines. Auch für KI-Workflows.
 
 ## Der Status quo
 
-Fast jedes Web-Framework braucht heute npm, Node.js oder einen Runtime-Switcher wie nvm. Für die lokale Entwicklung ist das okay. In einer CI/CD-Pipeline wird es zum Problem: Der Docker-Container muss erst alle Dependencies installieren. Der Cache muss warm sein. Die Node-Version muss exakt stimmen.
+Die meisten Web-Frameworks brauchen heute npm, Node.js oder einen Runtime-Wechsler wie nvm. Lokal ist das okay. In einer Pipeline wird es zum Problem: Der Docker-Container installiert erst alle Abhängigkeiten. Der Cache muss warm sein. Die Node-Version muss exakt passen.
 
-Ein typischer Next.js-Build braucht erst `npm ci`, dann Build, dann Export. Zwanzig Sekunden nur für `npm ci`. In Hugo: Binary geladen, ausgeführt, fertig.
+Ein Next.js-Build braucht erst `npm ci`, dann Build, dann Export. Zwanzig Sekunden nur für `npm ci`. Bei Hugo: Binary laden, ausführen, fertig.
 
-In KI-Pipelines potenziert sich das Problem. Ich lasse LLMs Content generieren und direkt in den Build-Prozess einspeisen. Jedes Moving Part zwischen Modell und Ausgabe ist eine potentielle Fehlerquelle. Ein `node_modules`, das nicht mit der CI-Umgebung kompatibel ist, killt die ganze Pipeline. Und Fehler in automatisierten Pipelines sind schwer zu debuggen, weil sie oft erst im Produktions-Build auftreten.
+In KI-Pipelines wird das noch wichtiger. Ich lasse Sprachmodelle Inhalte generieren und direkt in den Bauprozess einspeisen. Jeder Schritt zwischen Modell und Ausgabe ist eine Fehlerquelle. Ein `node_modules`, das zur CI-Umgebung nicht passt, stoppt die ganze Pipeline.
 
 ## Drei Argumente für Hugo
 

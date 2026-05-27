@@ -139,7 +139,7 @@ After=network.target
 Type=simple
 User=[BENUTZER]
 WorkingDirectory=[WEBHOOK-PFAD]
-ExecStart=/usr/bin/webhook -hooks [WEBHOOK-PFAD]/hooks.json -verbose -port 9001
+ExecStart=/usr/bin/webhook -hooks [WEBHOOK-PFAD]/hooks.json -verbose -port 9002
 Restart=always
 StandardOutput=journal
 StandardError=journal
@@ -156,7 +156,7 @@ sed -i "s|\[BENUTZER\]|$SVC_USER|g" "$OUTDIR/webhook.service"
 # ------------------------------------------------------------------
 cat > "$OUTDIR/nginx-location.conf" << 'NGINX'
 location /webhook-[GEHEIMER-PFAD]/ {
-    proxy_pass http://127.0.0.1:9001/hooks/deploy-blog;
+    proxy_pass http://127.0.0.1:9002/hooks/deploy-blog;
     proxy_set_header Host $host;
     proxy_set_header X-Hub-Signature-256 $http_x_hub_signature_256;
 }

@@ -7,7 +7,7 @@ description: "Eine moderne Website. Kein Theme, kein Template, kein Tracking. Op
 
 Eine moderne Website soll her. Aber nicht "modern" im Sinne von "sieht aus wie jedes SaaS-Startup". Kein Theme von der Stange. Kein Template. Kein Tracking.
 
-Also bekommt OpenCode den Auftrag: "Bau mir eine persönliche Website." Und dann entsteht nicht nur das Design — sondern der gesamte Tech-Stack gleich mit: Hugo, Tailwind, Deployment per Git-Webhook, Logo, Favicon, CI/CD-Pipeline. Alles aus dem Gespräch heraus. Einer gibt die Richtung vor, OpenCode setzt um.
+Also bekommt OpenCode den Auftrag: "Bau mir eine persönliche Website." Und dann entsteht nicht nur das Design — sondern der gesamte Tech-Stack gleich mit: Hugo, Tailwind, Logo, Favicon. Alles aus dem Gespräch heraus. Einer gibt die Richtung vor, OpenCode setzt um.
 
 > **Was ist OpenCode?** Ein KI-gestütztes Entwicklungswerkzeug im Terminal. OpenCode nutzt KI-Modelle über beliebige Schnittstellen — gute Erfahrungen gibt es mit deepseek-v4-flash und deepseek-v4-pro. Es liest Projektdateien, schreibt Code und erledigt Aufgaben auf Zuruf. Das Besondere: Wiederholbare Anleitungen (Skills), eigene Werkzeug-Schnittstellen (MCPs) und automatisierte Workflows.
 > → [opencode.ai](https://opencode.ai)
@@ -103,7 +103,7 @@ Wird eher selten gebraucht — aber wenn die Frage aufkommt "wie machen andere i
 
 Die Skills designen nicht nur das Logo. Sie setzen das gesamte Layout um: Header mit Milchglas-Effekt, Karten-Layout für die Blog-Posts, Farbschema, Schriftgrößen, Responsive-Bruchpunkte. Der Mensch sagt nur: "Zu viel Abstand", "Die Farbe passt nicht", "Mehr Serif". Die Skills arbeiten, die Agents prüfen die Qualität.
 
-Und das Beeindruckendste: Der gesamte Tech-Stack — Hugo, Tailwind, CSS, CI/CD via Git-Webhook — wird von OpenCode vorgeschlagen und gebaut. Der Befehl ist nicht "nimm Hugo". Sondern: "Eine Website, kein JavaScript-Framework, kein Cloud-Dienst". OpenCode schlägt Hugo + Tailwind Standalone + Git-Webhook vor. Baut es. Deployed es.
+Und das Beeindruckendste: Der gesamte Tech-Stack — Hugo, Tailwind, CSS — wird von OpenCode vorgeschlagen und gebaut. Der Befehl ist nicht "nimm Hugo". Sondern: "Eine Website, kein JavaScript-Framework, kein Cloud-Dienst". OpenCode schlägt Hugo + Tailwind Standalone vor. Baut es. Deployed es.
 
 Die Qualität kommt nicht durch langes Sitzen, sondern durch den Skill-Loop: Bauen, screenshotten, bewerten, verbessern. 19 Logo-Iterationen. Null Handarbeit.
 

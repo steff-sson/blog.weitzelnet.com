@@ -2,7 +2,7 @@
 title: "Eine Website nebenbei gebaut — KI-Workflow für Einsteiger"
 date: 2026-09-01
 draft: false
-description: "Eine moderne Website. Kein Theme, kein Template, kein Tracking. OpenCode baut sie — zusammen mit Hugo, Tailwind und einem Git-Webhook."
+description: "Eine moderne Website. Kein Theme, kein Template, kein Tracking. OpenCode baut sie — zusammen mit Hugo und Tailwind."
 ---
 
 Eine moderne Website soll her. Aber nicht "modern" im Sinne von "sieht aus wie jedes SaaS-Startup". Kein Theme von der Stange. Kein Template. Kein Tracking.

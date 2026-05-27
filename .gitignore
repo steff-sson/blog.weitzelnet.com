@@ -20,3 +20,10 @@ DEPLOYMENT.md
 # OS
 .DS_Store
 Thumbs.db
+
+# Binary
+tailwindcss-linux-x64
+
+# Dev artifacts
+.playwright-mcp/
+*.png

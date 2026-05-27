@@ -1,7 +1,7 @@
 ---
 title: "Warum Hugo das perfekte Framework für CI/CD ist – und was KI-Pipelines damit zu tun haben"
 date: 2026-05-27
-draft: true
+draft: false
 description: "Hugo ist nicht einfach 'nur ein SSG'. Seine Single-Binary-Philosophie macht es zum idealen Baustein für CI/CD – und damit für KI-Workflows."
 tags:
   - kommentar

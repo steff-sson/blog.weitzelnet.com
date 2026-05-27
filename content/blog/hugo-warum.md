@@ -45,11 +45,5 @@ Das beste Framework für Pipelines ist das, das du nicht installieren musst. Hug
 
 Wer seinen nächsten Blog mit Next.js startet, sollte wissen: Es geht auch ohne node_modules. Vielleicht sogar besser.
 
-```
-| Skill | Zweck | Lizenz |
-|-------|-------|--------|
-| blog-builder | Blog-Posts aus Vault-Projektnotizen | MIT |
-```
-
 → [github.com/steff-sson/blog.weitzelnet.com](https://github.com/steff-sson/blog.weitzelnet.com)
 → [github.com/steff-sson/blog-builder](https://github.com/steff-sson/blog-builder)

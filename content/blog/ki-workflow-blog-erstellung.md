@@ -109,16 +109,85 @@ Die Qualität kommt nicht durch langes Sitzen, sondern durch den Skill-Loop: Bau
 
 ---
 
-## So fängst du an
+## So baust du das selbst — Schritt für Schritt
 
-Du brauchst OpenCode, ein Hugo-Projekt und die Skills aus dem Repo. Kopiere sie in dein `.opencode/skills/` Verzeichnis — den Rest macht der Skill automatisch. Die Lizenz (MIT) erlaubt Nutzung und Anpassung.
+### 1. OpenCode installieren
 
-→ [github.com/steff-sson/blog.weitzelnet.com](https://github.com/steff-sson/blog.weitzelnet.com) — Code dieser Seite, inklusive Skills
+OpenCode läuft auf Linux, macOS und Windows. Die Installation ist eine Zeile:
 
-| Skill | Zweck | Lizenz |
+```bash
+# Linux/macOS
+curl -fsSL https://opencode.ai/install.sh | bash
+```
+
+Danach steht OpenCode im Terminal zur Verfügung. Kein Account, keine Konfiguration.
+
+### 2. Hugo-Projekt vorbereiten
+
+Du brauchst ein Hugo-Projekt. Entweder ein neues:
+
+```bash
+hugo new site blog --format yaml
+```
+
+Oder du klonst dieses Blog als Startvorlage:
+
+```bash
+git clone https://github.com/steff-sson/blog.weitzelnet.com.git blog
+```
+
+Das Repo enthält bereits die fertigen Skills.
+
+### 3. Skills aktivieren
+
+Die Skills liegen im geklonten Repo unter `.opencode/skills/`. OpenCode erkennt sie automatisch — starte OpenCode einfach im Projektverzeichnis:
+
+```bash
+cd blog
+opencode
+```
+
+### 4. Skill starten
+
+Sage OpenCode:
+
+> "Starte den Skill website-builder. Ich will eine persönliche Seite mit Hugo."
+
+Der Skill durchläuft dann automatisch:
+
+- Hugo-Struktur anlegen
+- Tailwind CSS konfigurieren  
+- Erste Layout-Vorschläge machen
+- Screenshots erstellen
+- Review durchführen
+- Verbessern — wiederholen
+
+Du entscheidest, der Skill arbeitet.
+
+### 5. Logo designt der Skill logo
+
+Der gleiche Ablauf für das Branding:
+
+> "Starte den Skill logo. Ich brauche ein Icon für [dein Projekt]."
+
+Auch hier: Varianten, Screenshots, Review, Iteration — alles automatisch.
+
+---
+
+**Alle Skills sind MIT-lizenziert.** Du darfst sie kopieren, anpassen und für eigene Projekte nutzen.
+
+| Skill | Zweck | Fundort |
 |-------|--------|--------|
-| `website-builder` | Hugo-Seite bauen + Review-Loop | MIT |
-| `logo` | Logo generieren + iterieren | MIT |
+| `website-builder` | Hugo-Seite bauen + Review-Loop | `.opencode/skills/` im Blog-Repo |
+| `logo` | Logo generieren + iterieren | `.opencode/skills/` im Blog-Repo |
+| `blog-builder` | Blog-Posts schreiben (separat) | [github.com/steff-sson/blog-builder](https://github.com/steff-sson/blog-builder) |
 
-Der Skill für neue Blog-Posts:
-→ [github.com/steff-sson/blog-builder](https://github.com/steff-sson/blog-builder) (MIT)
+---
+
+## Was in Zukunft passieren könnte
+
+Die Skills arbeiten heute schon selbstständig. Was noch fehlt, sind zwei Dinge:
+
+**Versionierte Skill-Bibliothek.** Aktuell liegen die Skills lokal und werden von Hand aktualisiert. Ein Skill, der sich selbst aus GitHub updated — oder ein Verzeichnis mit mehreren Versionen — wäre der nächste Schritt. So könnte man zwischen "Stabil" und "Experimentell" wählen.
+
+**Automatische Überschriften und Teaser.** Der Logo-Skill kann heute schon 19 Varianten durchrechnen bis ein Design passt. Der nächste Skill könnte das Gleiche für Blog-Posts machen: Aus einem Rohtext drei Überschriften-Varianten generieren, zwei Teaser-Formate vorschlagen und die beste Kombination per Review-Loop ermitteln. Ein Skill fürs Schreiben also — nicht fürs Layout.

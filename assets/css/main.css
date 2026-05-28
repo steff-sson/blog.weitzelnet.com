@@ -3,9 +3,6 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    color-scheme: light dark;
-  }
   html {
     background-color: #F7F5E5;
     color: #3C0555;
@@ -149,63 +146,4 @@
 #site-header.scrolled {
   background: rgba(247, 245, 229, 0.92);
   box-shadow: 0 1px 0 rgba(60, 5, 85, 0.06);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root { color-scheme: light dark; }
-  html, body {
-    background-color: #1C1C2E !important;
-    color: #D8D0C8 !important;
-  }
-  h1, h2, h3, h4, h5, h6 {
-    color: #F0EDE6 !important;
-  }
-  a {
-    color: #DA4848 !important;
-  }
-  a:hover {
-    color: #E86868 !important;
-  }
-  blockquote {
-    border-left-color: #C8A0D8 !important;
-    color: #A09890 !important;
-  }
-  pre {
-    background: #16162A !important;
-    border-color: rgba(218, 72, 72, 0.12) !important;
-  }
-  code {
-    background: rgba(218, 72, 72, 0.12) !important;
-  }
-  pre code {
-    background: none !important;
-  }
-  .text-stone-400, .text-stone-500, .text-stone-600, .text-stone-800, .text-stone-900, .text-body {
-    color: #D8D0C8 !important;
-  }
-  .font-mono.text-stone-400 {
-    color: #9A9490 !important;
-  }
-  .card, .bg-white {
-    background: #252540 !important;
-    border-color: rgba(218, 72, 72, 0.1) !important;
-  }
-  .gradient-hero {
-    background:
-      radial-gradient(ellipse 70% 60% at 50% 30%, rgba(218, 72, 72, 0.15), transparent 70%),
-      radial-gradient(ellipse 50% 40% at 50% 70%, rgba(200, 160, 216, 0.08), transparent) !important;
-  }
-  #site-header, #site-header.scrolled {
-    background: rgba(28, 28, 46, 0.88) !important;
-  }
-  header img[src*="logo"] {
-    filter: brightness(1.4) saturate(0.7);
-  }
-  .bridge-row:hover {
-    background: rgba(37, 37, 64, 0.8) !important;
-  }
-  .float-cta {
-    background: #252540 !important;
-    border-color: rgba(218, 72, 72, 0.3) !important;
-  }
 }

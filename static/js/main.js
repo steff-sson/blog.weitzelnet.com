@@ -4,7 +4,7 @@ const observer = new IntersectionObserver((entries) => {
       entry.target.classList.add('visible');
     }
   });
-}, { threshold: 0.15 });
+}, { threshold: 0 });
 
 document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
 

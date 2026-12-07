@@ -70,7 +70,7 @@ git pull origin main >> "$LOG" 2>&1
 
 "$TAILWIND" -i ./assets/css/main.css -o ./static/css/main.css --minify >> "$LOG" 2>&1
 
-hugo --minify --buildFuture -d "$WEB_DIR" --baseURL "https://$DOMAIN" >> "$LOG" 2>&1
+hugo --minify -d "$WEB_DIR" --baseURL "https://$DOMAIN" >> "$LOG" 2>&1
 
 if [ -f "$WEB_DIR/index.html" ]; then
   echo "$(date): Deploy erfolgreich" >> "$LOG"

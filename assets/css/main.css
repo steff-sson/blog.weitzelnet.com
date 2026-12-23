@@ -217,7 +217,7 @@ main:focus { outline: none; }
 .text table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1rem 0 1.6rem; }
 .text th, .text td { padding: .55rem 1rem .55rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-border); }
 .text th { border-bottom: 2px solid var(--color-text); }
-.text table :is(a, code) { overflow-wrap: normal; }
+.text table a, .text table :not(pre) > code { overflow-wrap: normal; }
 .text :not(pre) > code { font-family: var(--font-mono); font-size: .92em; background: var(--color-surface-light); padding: .05em .3em; border-radius: 6px 3px 7px 4px; overflow-wrap: anywhere; }
 
 .text figure { margin: 3.5rem 0 4rem; }
@@ -276,6 +276,8 @@ main:focus { outline: none; }
   .eintrag { grid-template-columns: 1fr; margin-top: 3rem; }
   .eintrag-rand { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
   .text { padding-top: 1.8rem; }
+  .text table { font-size: 1rem; }
+  .text th, .text td { padding-right: .6rem; }
   .text blockquote.zitat p { font-size: 1.6rem; }
 }
 

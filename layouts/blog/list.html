@@ -1,7 +1,7 @@
 {{ define "main" }}
 <div class="breite">
   <div class="tagebuch tagebuch-seite">
-    <h1>Basteleien</h1>
+    <h1>{{ .Title }}</h1>
     <p class="einleitung">Was ich gebaut und dabei gelernt habe.</p>
     {{ range .Pages }}{{ partial "eintrag.html" (dict "seite" . "ebene" 2) }}{{ end }}
   </div>

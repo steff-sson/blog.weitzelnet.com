@@ -1,7 +1,7 @@
 Ich bringe Geschichten mit Technik zusammen und Content dadurch auf ein neues Level.
 
-Ich bin Managing Editor & Digital Innovator bei der GEW.
-Aber eigentlich bin ich jemand, der gerne Dinge zum Laufen bringt
+Papa, Nerdster.
+Und jemand, der gerne Dinge zum Laufen bringt
 — ohne dass alle wissen müssen, wie das Innenleben funktioniert.
 
 46 Docker-Container, 4 Projekte live, einer kümmert sich.

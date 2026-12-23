@@ -10,7 +10,7 @@ tech_stack:
   - GitHub Actions
   - Trafilatura
 ki_hinweis: true
-ergebnis: "Intern bei der GEW im Test"
+ergebnis: "Intern im Test"
 warum: "Als Redakteur musste ich oft Webinhalte übernehmen. Copy-Paste zerstört Formatierung, und Conversion-Tools sind umständlich. Ich wollte: URL rein, Markdown raus – für Kollegen ohne Terminal."
 ---
 

@@ -10,6 +10,7 @@ tech_stack:
   - GitHub Actions
   - Trafilatura
 ki_hinweis: true
+zeichnung: sieb
 ergebnis: "Intern im Test"
 warum: "Webadresse rein, sauberer Text raus. Gedacht für alle, die Inhalte übernehmen und nicht mit der Kommandozeile arbeiten wollen."
 ---

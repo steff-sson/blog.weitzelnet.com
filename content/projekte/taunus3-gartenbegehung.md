@@ -12,6 +12,7 @@ tech_stack:
   - Gunicorn
   - systemd
 ki_hinweis: true
+zeichnung: giesskanne
 stand: laeuft
 ergebnis: "87 Kleingärten, seit 2024 im Einsatz"
 warum: "Ein Kleingartenverein wollte seine Papierformulare loswerden. Jetzt landet jede Begehung gleich im Rechner."

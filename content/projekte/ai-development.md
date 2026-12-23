@@ -9,6 +9,7 @@ tech_stack:
   - Hugo
   - Git
 ki_hinweis: true
+zeichnung: werkzeugkasten
 stand: laeuft
 ergebnis: "Mein täglicher Ablauf seit 2026"
 warum: "Wie aus einer Idee ein fertiges Werkzeug wird: erst reden, dann bauen, dann aufschreiben, was ich gelernt habe."

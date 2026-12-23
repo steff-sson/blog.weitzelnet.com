@@ -30,7 +30,7 @@ Felder im Kopf einer Seite:
 - `description` (Blog) oder `warum` (Projekte): Beschreibung für Suchmaschinen
 - `einleitung`: Satz unter der Überschrift, nur bei Übersichten
 - `stand`: `laeuft`, `laeuft-wieder`, `hinkt`, `sitzt` oder `liegt`. Ehrlich vergeben.
-- `zeichnung`: Name der Figur, nur bei Blogartikeln
+- `zeichnung`: Name der Figur, bei Blogartikeln und Projekten
 - `ki_hinweis`, `tech_stack`, `repo_url`: nur bei Projekten
 
 ## Bauen und veröffentlichen

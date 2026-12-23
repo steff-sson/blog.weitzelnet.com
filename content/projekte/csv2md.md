@@ -8,6 +8,7 @@ tech_stack:
   - systemd
   - CSV
 ki_hinweis: true
+zeichnung: tabelle
 stand: liegt
 ergebnis: "Bei mir nicht mehr im Einsatz"
 warum: "Holt eine Spalte aus einer CSV-Tabelle und schreibt sie als Markdown-Datei. Ich wollte das nicht mehr von Hand kopieren."

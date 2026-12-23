@@ -2,6 +2,7 @@
 <article class="breite text">
   <p class="kopfzeile">{{ with .Params.stand }}Stand: {{ partial "stand-wort.html" . }}. {{ end }}{{ if .Params.ki_hinweis }}Entstanden mit KI-Unterstützung.{{ end }}</p>
   <h1>{{ .Title }}</h1>
+  {{ partial "figur.html" . }}
   {{ .Content }}
   {{ with .Params.tech_stack }}
   <h2>Womit gebaut</h2>

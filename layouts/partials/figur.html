@@ -1,0 +1,10 @@
+{{ $zeichnungen := partial "zeichnungen-liste.html" . }}
+{{ $name := .Params.zeichnung | default "" }}
+{{ if isset $zeichnungen $name }}
+{{ $z := index $zeichnungen $name }}
+<figure>
+  <div class="bild"><svg class="z" viewBox="0 0 200 210" role="img" aria-label="{{ $z.alt }}">{{ partial (printf "zeichnungen/%s.html" $name) . }}</svg></div>
+  <div class="strich" aria-hidden="true"></div>
+  <figcaption class="hand">{{ $z.unterschrift }}</figcaption>
+</figure>
+{{ end }}

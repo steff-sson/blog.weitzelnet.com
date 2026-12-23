@@ -1,0 +1,8 @@
+<div class="code">
+  <div class="code-kopf"><span>{{ .Attributes.title | default (.Type | default "Code") }}</span><button class="knopf" type="button" data-kopieren hidden aria-live="polite">Kopieren</button></div>
+  {{- if .Type }}
+  {{ (transform.HighlightCodeBlock .).Wrapped }}
+  {{- else }}
+  <pre tabindex="0"><code>{{ .Inner }}</code></pre>
+  {{- end }}
+</div>

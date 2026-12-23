@@ -5,6 +5,8 @@ draft: false
 description: "Eigene Server sind teuer, kompliziert und unsicher? Meine Erfahrung sagt das Gegenteil."
 tags:
   - kommentar
+stand: laeuft
+zeichnung: kisten
 ---
 
 Ich betreibe 46 Container auf einem eigenen Server. Seit über einem Jahr kein Ausfall. Kein AWS, kein Azure, kein Hetzner. Ein Rechner im Rack, null Ausfallzeit.

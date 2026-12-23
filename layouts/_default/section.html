@@ -1,20 +1,8 @@
 {{ define "main" }}
-<div class="max-w-5xl mx-auto px-4 py-section">
-  <h1 class="text-heading-1 mb-12">{{ .Title }}</h1>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    {{ range .Pages }}
-      <a href="{{ .RelPermalink }}" class="no-underline group">
-        <article class="card hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-          <div class="flex items-center gap-3 text-xs font-mono text-stone-400 mb-3">
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2. Januar 2006" }}</time>
-            <span>·</span>
-            <span>{{ .ReadingTime }} Min Lesezeit</span>
-          </div>
-          <h2 class="text-xl font-serif font-bold text-stone-900 mb-2 group-hover:text-accent transition-colors">{{ .Title }}</h2>
-          <p class="text-stone-500 text-sm leading-relaxed">{{ .Description }}</p>
-        </article>
-      </a>
-    {{ end }}
+<div class="breite">
+  <div class="tagebuch tagebuch-seite">
+    <h1>{{ .Title }}</h1>
+    {{ range .Pages }}{{ partial "eintrag.html" (dict "seite" . "ebene" 2) }}{{ end }}
   </div>
 </div>
 {{ end }}

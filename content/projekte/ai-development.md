@@ -9,6 +9,7 @@ tech_stack:
   - Hugo
   - Git
 ki_hinweis: true
+stand: laeuft
 ergebnis: "Mein täglicher Workflow seit 2026"
 warum: "KI-Tools kommen und gehen. Ich wollte einen Workflow, der bleibt: lokal gehostet, sicher, reproduzierbar. librechat für Exploration, opencode fürs Bauen – das ist meine tägliche Entwicklungsumgebung geworden."
 ---

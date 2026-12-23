@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="breite fehlt">
+  <h1>Hier läuft nichts.</h1>
+  <svg class="z" viewBox="0 0 200 90" role="img" aria-label="Ein einzelner Hausschuh steht allein da">
+    <use href="#puschen" transform="translate(108 56) rotate(-8) scale(2.2)"/>
+    <path fill="none" d="M10 84C62 81 134 87 190 83M24 58C32 57 38 59 46 58M16 72C28 73 36 71 48 72"/>
+  </svg>
+  <p>Unter dieser Adresse gibt es keine Seite. Vielleicht ist sie umgezogen, vielleicht hat sich ein Tippfehler eingeschlichen.</p>
+  <p><a class="knopf" href="{{ "/" | relURL }}">Zur Startseite</a></p>
+</div>
+{{ end }}

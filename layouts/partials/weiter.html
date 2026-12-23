@@ -1,0 +1,11 @@
+{{ $liste := .CurrentSection.RegularPages }}
+{{ if gt (len $liste) 1 }}
+  {{ $hier := .RelPermalink }}
+  {{ $stelle := 0 }}
+  {{ range $i, $s := $liste }}{{ if eq $s.RelPermalink $hier }}{{ $stelle = $i }}{{ end }}{{ end }}
+  {{ with index $liste (mod (add $stelle 1) (len $liste)) }}
+  <a class="weiter" href="{{ .RelPermalink }}">
+    <span class="hand">als Nächstes</span><strong>{{ .Title }}</strong>
+  </a>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,4 @@
+{{- $laenge := .Text | plainify | strings.RuneCount -}}
+<blockquote class="{{ if gt $laenge 120 }}hinweis{{ else }}zitat{{ end }}">
+  {{ .Text | safeHTML }}
+</blockquote>

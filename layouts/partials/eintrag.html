@@ -1,0 +1,15 @@
+{{ $seite := .seite }}
+<article class="eintrag">
+  <div class="eintrag-rand">
+    {{ partial "stand.html" $seite }}
+    {{ if eq $seite.Section "blog" }}<span class="klein">{{ partial "datum.html" $seite.Date }}</span>{{ end }}
+  </div>
+  <div>
+    {{ if eq .ebene 2 }}
+    <h2><a href="{{ $seite.RelPermalink }}">{{ $seite.Title }}</a></h2>
+    {{ else }}
+    <h3><a href="{{ $seite.RelPermalink }}">{{ $seite.Title }}</a></h3>
+    {{ end }}
+    <p>{{ partial "teaser.html" $seite }}</p>
+  </div>
+</article>

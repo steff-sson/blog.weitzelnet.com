@@ -1,0 +1,5 @@
+{{- with .Description -}}
+{{ . }}
+{{- else -}}
+{{- with findRE `(?s)<p>.*?</p>` .Content 1 -}}{{ index . 0 | plainify | htmlUnescape }}{{- end -}}
+{{- end -}}

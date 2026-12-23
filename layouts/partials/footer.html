@@ -1,22 +1,14 @@
-<footer class="max-w-5xl mx-auto px-4 pt-section-sm pb-section">
-  <div class="flex flex-col md:flex-row items-start justify-between gap-6 text-center md:text-left">
-    <div class="text-sm text-stone-500 space-y-2">
-      <p>
-        <a href="/impressum/" class="text-stone-600 hover:text-accent transition-all duration-200 underline-offset-4 decoration-accent/50 hover:underline">Impressum</a>
-        <span class="mx-2 text-stone-400">·</span>
-        <a href="/datenschutz/" class="text-stone-600 hover:text-accent transition-all duration-200 underline-offset-4 decoration-accent/50 hover:underline">Datenschutz</a>
-      </p>
-      <p>
-        {{ partial "email-link" (dict "email" "webmaster@weitzelnet.com" "text" "E-Mail senden" "class" "text-accent hover:text-deep transition-all duration-200") }}
-      </p>
-      <p class="text-stone-400">Mit KI-Unterstützung entwickelt</p>
-    </div>
-    <div class="flex items-center gap-6">
-      <a href="https://github.com/steff-sson" class="text-stone-600 hover:text-accent transition-all duration-200 text-sm underline-offset-4 decoration-accent/50 hover:underline" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/stefanweitzel" class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-accent text-white rounded-full text-sm font-medium hover:bg-accent/90 transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5">
-        Folge mir auf LinkedIn
-        <span class="text-white/70">→</span>
-      </a>
-    </div>
-  </div>
+<footer class="breite fuss">
+  <div class="fuss-boden" aria-hidden="true"><span class="strich"></span><svg class="z" viewBox="0 0 62 40"><use href="#puschen" transform="translate(22 24) scale(1.2)"/></svg></div>
+  <p>Diese Seite läuft auf einem Rechner bei mir zu Hause. Wenn du das lesen kannst, hat es geklappt.</p>
+  <ul>
+    <li><a href="#inhalt">Nach oben</a></li>
+    <li><a href="{{ "impressum/" | relURL }}">Impressum</a></li>
+    <li><a href="{{ "datenschutz/" | relURL }}">Datenschutz</a></li>
+    <li>{{ partial "email-link" (dict "email" "webmaster@weitzelnet.com" "text" "E-Mail senden") }}</li>
+    <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
+    <li><a href="https://github.com/steff-sson" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a href="https://linkedin.com/in/stefanweitzel">LinkedIn</a></li>
+  </ul>
+  <p class="klein">Mit KI-Unterstützung entwickelt</p>
 </footer>

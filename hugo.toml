@@ -1,6 +1,6 @@
 baseURL = "https://blog.weitzelnet.com/"
 locale = "de-DE"
-title = "Weitzelnet"
+title = "Läuft bei mir"
 disableKinds = ["taxonomy", "term"]
 
 [params]

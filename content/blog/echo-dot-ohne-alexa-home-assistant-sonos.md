@@ -7,6 +7,8 @@ tags:
   - smart-home
   - home-assistant
   - sonos
+stand: laeuft
+zeichnung: lautsprecher
 ---
 
 „Saugwische Badezimmer", sagte ich an einem Dezembermorgen zu meinem Echo Dot. Verstanden hat er: „Look, we should bad times." Der Saugroboter blieb stehen.

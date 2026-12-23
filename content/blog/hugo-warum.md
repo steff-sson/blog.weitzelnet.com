@@ -5,6 +5,8 @@ draft: false
 description: "Hugo ist nicht einfach 'nur ein SSG'. Seine Single-Binary-Philosophie macht es zum idealen Baustein für CI/CD – und damit für KI-Workflows."
 tags:
   - kommentar
+stand: laeuft
+zeichnung: stoppuhr
 ---
 
 Ich will eine einfache, moderne Webseite. Kein Schnick-Schnack. Kein Cookie-Banner, kein Tracking, kein Kontaktformular, das nur Spam sammelt. Einfach schreiben, veröffentlichen, fertig.

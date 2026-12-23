@@ -1,28 +1,10 @@
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
+document.querySelectorAll('[data-kopieren]').forEach((knopf) => {
+  const code = knopf.closest('.code').querySelector('pre code, pre');
+  knopf.hidden = false;
+  knopf.addEventListener('click', () => {
+    (navigator.clipboard ? navigator.clipboard.writeText(code.textContent) : Promise.reject())
+      .then(() => { knopf.textContent = 'Hab ich'; })
+      .catch(() => { knopf.textContent = 'Ging nicht'; });
+    setTimeout(() => { knopf.textContent = 'Kopieren'; }, 2000);
   });
-}, { threshold: 0 });
-
-document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
-
-// Sticky header
-const header = document.getElementById('site-header');
-if (header) {
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => {
-        if (window.scrollY > 20) {
-          header.classList.add('scrolled');
-        } else {
-          header.classList.remove('scrolled');
-        }
-        ticking = false;
-      });
-      ticking = true;
-    }
-  });
-}
+});

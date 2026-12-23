@@ -1,94 +1,46 @@
 ---
-title: "Eine Website nebenbei gebaut — KI-Workflow für Einsteiger"
+title: "Eine Website nebenbei gebaut, mit KI"
 date: 2026-09-01
+lastmod: 2026-12-23
 draft: false
-description: "Eine moderne Website. Kein Theme, kein Template, kein Tracking. OpenCode baut sie — zusammen mit Hugo und Tailwind."
+description: "Ich gab die Richtung vor, die KI baute, prüfte und besserte nach. Wie das ging und wie du es selbst ausprobieren kannst."
 stand: laeuft
 zeichnung: seite
 ---
 
-Eine moderne Website soll her. Aber nicht "modern" im Sinne von "sieht aus wie jedes SaaS-Startup". Kein Theme von der Stange. Kein Template. Kein Tracking.
+Nach 19 Runden stand das Logo. Gezeichnet habe ich davon keine einzige, ich habe am Ende nur gesagt: „Nummer 17.“
 
-Also bekommt OpenCode den Auftrag: "Bau mir eine persönliche Website." Und dann entsteht nicht nur das Design — sondern der gesamte Tech-Stack gleich mit: Hugo, Tailwind, Logo, Favicon. Alles aus dem Gespräch heraus. Einer gibt die Richtung vor, OpenCode setzt um.
+So ist die ganze Seite entstanden. Ich wollte etwas Persönliches, das nicht nach der nächsten Softwarefirma aussieht, und habe den Auftrag an [OpenCode](https://opencode.ai) gegeben. Das ist ein Programm für die Kommandozeile, das mit einem KI-Modell deiner Wahl arbeitet. Es liest Dateien, schreibt Code und erledigt Aufgaben auf Zuruf.
 
-> **Was ist OpenCode?** Ein KI-gestütztes Entwicklungswerkzeug im Terminal. OpenCode nutzt KI-Modelle über beliebige Schnittstellen — gute Erfahrungen gibt es mit deepseek-v4-flash und deepseek-v4-pro. Es liest Projektdateien, schreibt Code und erledigt Aufgaben auf Zuruf. Das Besondere: Wiederholbare Anleitungen (Skills), eigene Werkzeug-Schnittstellen (MCPs) und automatisierte Workflows.
-> → [opencode.ai](https://opencode.ai)
+Inzwischen sieht die Seite anders aus, Logo inklusive. Die Arbeitsweise ist geblieben.
 
----
+## Anleitungen statt langer Befehle
 
-## Die Skills — der Motor des Workflows
+Ohne Vorbereitung müsste ich bei jedem Durchgang dasselbe tippen: Mach ein Bild von der Seite, bewerte es, verbessere sie, fang von vorn an. Deshalb steht der Ablauf in einer Textdatei. OpenCode nennt so etwas einen Skill.
 
-Der wichtigste Teil sind nicht die einzelnen Werkzeuge, sondern die Skills — wiederholbare Anleitungen, die den Workflow steuern.
+Zwei davon haben die meiste Arbeit gemacht. `website-builder` baut die Seite, `logo` entwirft Zeichen. Beide arbeiten im Kreis: Sie bauen etwas, machen ein Bildschirmfoto und lassen es von einem zweiten KI-Helfer beurteilen, der auf Abstände, Farben und Lesbarkeit achtet. Dann bessern sie nach. Das funktioniert auch, während ich etwas anderes tue.
 
-Ohne Skills müsste bei jedem Durchlauf der gleiche Prompt getippt werden: "Mach einen Screenshot. Bewerte das Layout. Verbessere. Wiederhole." Mit Skills wird der Ablauf einmal definiert — und die KI führt ihn selbstständig aus, auch ohne dass jemand am Rechner sitzt.
+Meine Aufgabe war das Urteil. „Zu viel Abstand“, „die Farbe passt nicht“, solche Sätze reichten meistens.
 
-Zwei Skills steuern den Prozess:
+## Augen und Gedächtnis
 
-**website-builder:** "Bau eine Hugo-Seite. Screenshot. Review. Verbessere. Wiederhole."
+Von allein kann die KI weder meine Notizen lesen noch sehen, was sie gebaut hat. Dafür gibt es Verbindungen zu anderen Programmen, kurz MCP. Stell sie dir wie Telefonleitungen vor.
 
-**logo:** "Generiere Logo-Varianten. Screenshot. Bewerte. Iteriere."
+Eine Leitung führt zu Obsidian, wo meine Notizen als einfache Textdateien liegen. So muss ich nicht jedes Mal neu erklären, worum es geht. Die zweite führt zu Playwright, das Webseiten in verschiedenen Größen öffnet und fotografiert. Eine dritte zur Websuche Exa habe ich seltener gebraucht.
 
-Der Ablauf ist jedes Mal gleich:
-1. Der Skill meldet: "Drei Logo-Varianten sind fertig"
-2. Playwright erstellt Screenshots von jeder
-3. Ein Subagent namens vision-reviewer bewertet sie — Abstände, Farben, Skalierung, Lesbarkeit bei 16×16 Pixeln
-4. Der Skill verbessert — und startet von vorn
-
-19 Iterationen später ist das Logo fertig. Alle automatisch geprüft, der Mensch entscheidet nur noch.
-
-Das Entscheidende: Ein Skill funktioniert auch unbeaufsichtigt. Das Projekt wird angestoßen, dann arbeiten Skills und Agents über Stunden selbstständig — Screenshots vergleichen, Alternativen durchrechnen, Ergebnisse katalogisieren. Später heißt es nur noch: "Nummer 17."
-
-**Warum Hugo?** Hugo ist ein Generator für statische Webseiten — er baut aus Textdateien fertige HTML-Seiten. Er kommt als einzelnes Programm (Binary), braucht keine Datenbank und kein JavaScript-Framework. Das bedeutet: keine Updates, keine Sicherheitslücken, kein Wartungsaufwand.
-
----
-
-## Der Motor und seine Zahnrädchen
-
-Ein Skill sagt: "Mach einen Screenshot" — aber er braucht ein Werkzeug, um das zu können. Diese Schnittstellen heißen in OpenCode **MCPs** (Model Context Protocol — "Model-Kontext-Protokoll").
-
-> **Für Nicht-Techies:** Stell dir MCPs als Telefonleitungen vor. Zwischen OpenCode und Obsidian liegt eine Leitung (sagt: lies meine Notizen). Zwischen OpenCode und Playwright liegt eine (sagt: mach einen Screenshot). Die Skills wählen, welche Leitung sie wann nutzen. Der Skill ist der Motor, der die Arbeit macht. Die MCPs sind die Zahnrädchen, die den Motor mit den Werkzeugen verbinden.
-
-Drei MCPs unterstützen den Prozess:
-
-### 1. Obsidian-MCP — Wissen lesen
-
-**Warum Obsidian?** Projekt-Notizen liegen in Obsidian — einem lokalen Markdown-Editor, der ohne Cloud auskommt. Die Notizen sind jederzeit durchsuchbar und gehören keinem Drittanbieter. Der Obsidian-MCP erlaubt OpenCode, diese Notizen direkt zu lesen, ohne dass jemand Inhalte kopieren oder zusammenfassen muss.
+In der Konfiguration sieht das so aus:
 
 ```json
 {
   "mcp": {
     "obsidian-vault": {
       "type": "local",
-      "command": ["mcpvault", "[DEIN-VAULT-PFAD]"]
-    }
-  }
-}
-```
-
-Ohne diesen MCP müsste OpenCode jedes Mal neu erklärt werden, worum es geht. Mit ihm liest es die Notizen direkt. Der Befehl: "Lies die Projekt-Notiz von gestern" — OpenCode tut es.
-
-### 2. Playwright-MCP — Visuelles Review
-
-**Warum Playwright?** Playwright ist ein Werkzeug, das automatisch Screenshots von Webseiten erstellt — in verschiedenen Größen, als ob jemand das Fenster aufzieht und ein Foto macht. So sieht der Entwickler, was die KI gebaut hat, ohne selbst im Browser klicken zu müssen.
-
-```json
-{
-  "mcp": {
+      "command": ["mcpvault", "/pfad/zu/deinen/notizen"]
+    },
     "playwright": {
       "type": "local",
       "command": ["npx", "@playwright/mcp@latest", "--headless"]
-    }
-  }
-}
-```
-
-Der Skill sagt: "Ich will diesen Screenshot prüfen" — Playwright macht ihn, der vision-reviewer bewertet ihn. Alles automatisch. Ohne Playwright-MCP müsste jede Design-Entscheidung manuell im Browser geprüft werden.
-
-### 3. Exa-MCP — Web recherchieren
-
-```json
-{
-  "mcp": {
+    },
     "exa": {
       "type": "remote",
       "url": "https://mcp.exa.ai/mcp"
@@ -97,41 +49,19 @@ Der Skill sagt: "Ich will diesen Screenshot prüfen" — Playwright macht ihn, d
 }
 ```
 
-Wird eher selten gebraucht — aber wenn die Frage aufkommt "wie machen andere ihre Navigation", sucht Exa automatisch nach Referenzen. Mehr zu MCPs in OpenCode: [opencode.ai/docs/mcp](https://opencode.ai/docs/mcp)
+Mehr dazu steht in der [Dokumentation von OpenCode](https://opencode.ai/docs/mcp-servers).
 
----
+## Selbst ausprobieren
 
-## Was der Stack tatsächlich baut
+Du brauchst einen Rechner mit Kommandozeile, Git und [Hugo](https://gohugo.io), das Programm, das aus Textdateien Webseiten macht. Warum ich es mag, steht [in einem eigenen Beitrag](/blog/hugo-warum/).
 
-Die Skills designen nicht nur das Logo. Sie setzen das gesamte Layout um: Header mit Milchglas-Effekt, Karten-Layout für die Blog-Posts, Farbschema, Schriftgrößen, Responsive-Bruchpunkte. Der Mensch sagt nur: "Zu viel Abstand", "Die Farbe passt nicht", "Mehr Serif". Die Skills arbeiten, die Agents prüfen die Qualität.
-
-Und das Beeindruckendste: Der gesamte Tech-Stack — Hugo, Tailwind, CSS — wird von OpenCode vorgeschlagen und gebaut. Der Befehl ist nicht "nimm Hugo". Sondern: "Eine Website, kein JavaScript-Framework, kein Cloud-Dienst". OpenCode schlägt Hugo + Tailwind Standalone vor. Baut es. Deployed es.
-
-Die Qualität kommt nicht durch langes Sitzen, sondern durch den Skill-Loop: Bauen, screenshotten, bewerten, verbessern. 19 Logo-Iterationen. Null Handarbeit.
-
----
-
-## So baust du das selbst — Schritt für Schritt
-
-### 1. OpenCode installieren
-
-OpenCode läuft auf Linux, macOS und Windows. Die Installation ist eine Zeile:
+Zuerst installierst du OpenCode und verbindest es mit einem KI-Modell:
 
 ```bash
-curl -fsSL https://opencode.ai/install.sh | bash
+curl -fsSL https://opencode.ai/install | bash
 ```
 
-Kein Account, keine Konfiguration.
-
-### 2. Hugo-Projekt anlegen
-
-Entweder neu:
-
-```bash
-hugo new site blog --format yaml
-```
-
-Oder als Vorlage von GitHub klonen — dann sind die Skills bereits enthalten:
+Dann holst du dir meine Seite als Startpunkt. Die beiden Skills liegen im Ordner `.opencode/skills/` und werden automatisch erkannt.
 
 ```bash
 git clone https://github.com/steff-sson/blog.weitzelnet.com.git blog
@@ -139,65 +69,16 @@ cd blog
 opencode
 ```
 
-Die Skills unter `.opencode/skills/` werden automatisch erkannt.
+Jetzt sagst du, was du willst:
 
-### 3. Website bauen mit website-builder
+> Starte website-builder. Ich will eine persönliche Seite.
 
-Sage OpenCode:
+Ein eigenes Logo geht genauso, mit `logo` statt `website-builder`. Beide Skills darfst du kopieren und verändern, sie stehen unter der MIT-Lizenz.
 
-> "Starte website-builder — ich will eine persönliche Seite."
-
-Der Skill durchläuft: Hugo-Struktur anlegen → Tailwind konfigurieren → Layout vorschlagen → Screenshots erstellen → Review durchführen → verbessern. Solange, bis es passt. Du entscheidest, der Skill arbeitet.
-
-### 4. Logo erstellen mit logo (optional)
-
-Kein Logo nötig, aber gewünscht? Einfach:
-
-> "Starte logo — ich brauche ein Icon für mein Projekt."
-
-Der Skill generiert Varianten, prüft sie per Screenshot und iteriert. 19 Runden sind normal.
-
-### 5. Veröffentlichen
-
-Hugo baut aus allen Dateien einen statischen HTML-Ordner:
-
-```
-blog/public/
-```
-
-Dieser Ordner enthält die komplette Website — keine Datenbank, kein PHP, kein JavaScript-Framework. Einfach HTML, CSS und Bilder.
-
-Den Ordner `public/` kann man auf jeden beliebigen Webserver hochladen. Welche Anforderungen muss ein Hoster erfüllen?
-
-- Statische HTML-Dateien ausliefern können (jeder Hoster kann das)
-- Keine Datenbank, kein PHP, kein Node.js
-- Ein FTP-Zugang oder SCP reicht
-- Kosten: ab 0 € (GitHub Pages, Netlify) bis ~5 €/Monat (eigener VPS)
-
-Der einfachste Weg:
+Gefällt dir das Ergebnis, baut der Befehl `hugo` die fertige Seite in den Ordner `public`. Den lädst du bei einem beliebigen Anbieter hoch, zum Beispiel so:
 
 ```bash
 rsync -avz public/ benutzer@server:/verzeichnis/zum/ziel
 ```
 
-Fertig. Die Seite ist live.
-
-**Alle Skills sind MIT-lizenziert.** Du darfst sie kopieren, anpassen und für eigene Projekte nutzen.
-
-| Skill | Zweck | Fundort |
-|-------|--------|--------|
-| `website-builder` | Hugo-Seite bauen + Review-Loop | `.opencode/skills/` im Blog-Repo |
-| `logo` | Logo generieren + iterieren | `.opencode/skills/` im Blog-Repo |
-| `blog-builder` | Blog-Posts schreiben (separat) | [github.com/steff-sson/blog-builder](https://github.com/steff-sson/blog-builder) |
-
----
-
-## Was in Zukunft passieren könnte
-
-Die Skills arbeiten heute schon selbstständig. Was noch fehlt, sind zwei Dinge:
-
-**Versionierte Skill-Bibliothek.** Aktuell liegen die Skills lokal und werden von Hand aktualisiert. Ein Skill, der sich selbst aus GitHub updated — oder ein Verzeichnis mit mehreren Versionen — wäre der nächste Schritt. So könnte man zwischen "Stabil" und "Experimentell" wählen.
-
-**Automatische Überschriften und Teaser.** Der Logo-Skill kann heute schon 19 Varianten durchrechnen bis ein Design passt. Der nächste Skill könnte das Gleiche für Blog-Posts machen: Aus einem Rohtext drei Überschriften-Varianten generieren, zwei Teaser-Formate vorschlagen und die beste Kombination per Review-Loop ermitteln. Ein Skill fürs Schreiben also — nicht fürs Layout.
-
-**Automatisches Deployment.** Der hier beschriebene Workflow funktioniert auf jedem Rechner. Wer es bequemer will: Das Ganze läuft auch automatisch über eine CI/CD-Pipeline. Push auf main, Server baut neu, Seite ist live. Kein manuelles Hochladen mehr. Dazu folgt später ein eigener Blog-Eintrag.
+Fürs Schreiben gibt es übrigens auch einen Skill, den [blog-builder](https://github.com/steff-sson/blog-builder).

@@ -1,5 +1,5 @@
 ---
-title: "AI-Development"
+title: "Bauen mit KI"
 date: 2026-04-29
 draft: false
 repo_url: ""
@@ -10,19 +10,15 @@ tech_stack:
   - Git
 ki_hinweis: true
 stand: laeuft
-ergebnis: "Mein täglicher Workflow seit 2026"
-warum: "KI-Tools kommen und gehen. Ich wollte einen Workflow, der bleibt: lokal gehostet, sicher, reproduzierbar. librechat für Exploration, opencode fürs Bauen – das ist meine tägliche Entwicklungsumgebung geworden."
+ergebnis: "Mein täglicher Ablauf seit 2026"
+warum: "Wie aus einer Idee ein fertiges Werkzeug wird: erst reden, dann bauen, dann aufschreiben, was ich gelernt habe."
 ---
 
-**AI-Development** ist mein persönlicher Workflow für KI-gestützte Softwareentwicklung: eine Kombination aus librechat und opencode, die mir erlaubt, Projekte effizient zu planen, zu entwickeln und zu deployen.
+KI-Werkzeuge kommen und gehen. Ich wollte einen Ablauf, der bleibt.
 
-## Workflow
+1. **Reden:** In librechat bespreche ich die Idee mit einem Sprachmodell, bis klar ist, was ich will.
+2. **Bauen:** OpenCode arbeitet direkt in den Dateien des Projekts, Schritt für Schritt.
+3. **Veröffentlichen:** Sobald ich eine Änderung zu GitHub schicke, baut mein Server die Seite neu.
+4. **Merken:** Was ich dabei lerne, kommt in eine Datei namens `agents.md`. Die liest die KI beim nächsten Mal mit.
 
-1. **Idee & Planung** im Dialog mit einem LLM (librechat)
-2. **Iterative Entwicklung** mit opencode — das LLM arbeitet direkt im Repository
-3. **Deployment** via GitHub Webhook – Push auf main baut die Seite neu
-4. **Lessons Learned** werden in agents.md dokumentiert
-
-## Entstehung
-
-Diese gesamte Website ist mit diesem Workflow entstanden – das Projekt dokumentiert also sich selbst.
+Auch diese Website ist so entstanden. Wie das im Einzelnen lief, steht im Beitrag [Eine Website nebenbei gebaut, mit KI](/blog/ki-workflow-blog-erstellung/).

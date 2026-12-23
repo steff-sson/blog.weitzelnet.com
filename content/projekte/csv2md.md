@@ -8,22 +8,18 @@ tech_stack:
   - systemd
   - CSV
 ki_hinweis: true
-stand: laeuft
-ergebnis: "8 Monate im Einsatz · läuft als systemd-Timer"
-warum: "CSV-Daten landen überall – in Mails, auf Servern, in APIs. Ich brauchte ein Werkzeug, das ohne manuelles Copy-Paste strukturierte Markdown-Ausgaben erzeugt. Kein GUI, kein SaaS, nur CLI."
+stand: liegt
+ergebnis: "Bei mir nicht mehr im Einsatz"
+warum: "Holt eine Spalte aus einer CSV-Tabelle und schreibt sie als Markdown-Datei. Ich wollte das nicht mehr von Hand kopieren."
 ---
 
-**csv2md** ist ein Python-CLI-Tool zur Extraktion einer CSV-Spalte und Export als Markdown-Datei.
+Tabellen im CSV-Format landen überall, in Mails genauso wie auf Servern. Ich brauchte daraus oft nur eine einzige Spalte, als saubere Textdatei für Webseiten oder Dokumentation. **csv2md** nimmt mir das Kopieren ab.
 
-## Features
+Bei mir läuft das Werkzeug inzwischen nicht mehr, du kannst es aber weiter nutzen.
 
-- Interaktiver und nicht-interaktiver Modus
-- Automatische Trennzeichenerkennung
-- Duplikatbereinigung (case-sensitive)
-- systemd-Integration für regelmäßige Ausführung (stündlich, täglich, wöchentlich)
-- URL-Input möglich (CSV von externen Quellen)
-- Exit-Codes für jedes Szenario
+## Was es kann
 
-## Entstehung
-
-Entstanden aus dem Bedarf heraus, CSV-Daten schnell und zuverlässig in Markdown zu konvertieren – für Webseiten, Doks und Systemdokumentation.
+- Die Tabelle liegt auf der Festplatte oder unter einer Webadresse.
+- Das Trennzeichen erkennt csv2md selbst.
+- Doppelte Einträge fallen weg, wobei Groß- und Kleinschreibung zählt.
+- Es fragt dich nach den Angaben oder läuft ohne Rückfragen, auf Wunsch stündlich, täglich oder wöchentlich.

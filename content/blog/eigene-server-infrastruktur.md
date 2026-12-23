@@ -1,45 +1,39 @@
 ---
-title: "46 Container, 0 Ausfälle — warum ich eigene Server betreibe"
+title: "Warum Dutzende Dienste bei mir zu Hause laufen"
 date: 2026-07-01
+lastmod: 2026-12-23
 draft: false
-description: "Eigene Server sind teuer, kompliziert und unsicher? Meine Erfahrung sagt das Gegenteil."
+description: "Eine Cloud-Rechnung brachte mich dazu, Filme, Dateien und Passwörter auf einen eigenen Rechner zu holen. Was das bringt und was es kostet."
 tags:
   - kommentar
 stand: laeuft
 zeichnung: kisten
 ---
 
-Ich betreibe 46 Container auf einem eigenen Server. Seit über einem Jahr kein Ausfall. Kein AWS, kein Azure, kein Hetzner. Ein Rechner im Rack, null Ausfallzeit.
+Letztes Jahr saß ich vor einer Cloud-Rechnung und fragte mich, wofür ich eigentlich zahle. Ein gemieteter Server, etwas Speicher, ein paar Dienste drumherum: Am Ende kostete mich das mehr im Monat als mein Strom.
 
-Du denkst vielleicht: Eigene Server sind teuer, kompliziert und unsicher. Meine Erfahrung sagt das Gegenteil. Sieben Docker-Stacks, sieben Aufgabenbereiche, ein Rechner – und ich habe mehr Kontrolle als je zuvor in der Cloud.
+Heute steht der Server bei mir zu Hause. Dutzende Dienste laufen darauf, und diese Seite kommt auch von dort.
 
-## Wie es dazu kam
+## Ein Umzug in Etappen
 
-Letztes Jahr saß ich vor einer Cloud-Rechnung und dachte: Wofür zahle ich eigentlich? Ein virtueller Server (VPS), ein paar Managed-Dienste, ein bisschen Speicher. Plötzlich kostet ein einfacher Blog mehr im Monat als mein Strom. Das konnte nicht sein.
+Ich habe nicht alles auf einmal umgezogen, sondern Bereich für Bereich. Zuerst kam das Unspektakuläre dran, nämlich die Haustür: eine Anmeldung und ein Schutz gegen ungebetene Besucher. Ohne die sollte kein Rechner aus dem Internet erreichbar sein.
 
-Also habe ich angefangen, Stack für Stack umzuziehen. Admin-Dienste als erstes: SWAG als Reverse Proxy, Authelia für Login, CrowdSec für Sicherheit. Dann AI: Ollama für lokale Sprachmodelle, Open WebUI als Benutzeroberfläche. Cloud-Dienste: Nextcloud für Dateien, Vaultwarden für Passwörter. Media: Jellyfin für Filme, Sonarr und Radarr für Verwaltung. Smart Home: Home Assistant und ESPHome für Hausautomation. Paperless für Dokumente. Und zuletzt die Web-Dienste: Blog und Docsify.
+Danach folgten die Dinge, die wir jeden Tag nutzen. Unsere Dateien liegen jetzt in einer eigenen Nextcloud, die Passwörter in einem eigenen Tresor. Filme spielt Jellyfin ab, um Licht und Saugroboter kümmert sich Home Assistant, und die Papierpost landet eingescannt in einem Archiv, das ich durchsuchen kann.
 
-Sieben Stacks, jeder ein Docker-Compose-File. Kein Kubernetes, kein Over-Engineering. Einfach Dinge, die funktionieren und die ich durchschaue.
+Jeder Dienst steckt in seiner eigenen Kiste, einem sogenannten Container. Geht einer kaputt, laufen die anderen weiter.
 
-## Drei Argumente für eigene Server
+## Was es kostet
 
-**Erstens: Kosten.** Meine Cloud-Rechnung war monatlich im dreistelligen Bereich. Ein gebrauchter Server kostet einmalig das, was ich vorher in zwei Jahren ausgegeben habe. Ja, Strom kostet auch. Und hin und wieder eine SSD. Aber selbst mit Ersatzteilen bin ich unterm Strich günstiger. Die Rechnung kommt einmal, nicht jeden Monat.
+Für die Cloud habe ich jeden Monat einen dreistelligen Betrag gezahlt. Der gebrauchte Server hat einmal so viel gekostet wie vorher zwei Jahre Miete. Dazu kommen Strom und ab und zu eine neue Festplatte, trotzdem fahre ich günstiger.
 
-**Zweitens: Kontrolle.** Ich entscheide, welche Dienste laufen, welche Version und wann sie aktualisiert werden. Kein Anbieter, der über Nacht die Preisstruktur ändert. Kein API-Key, der plötzlich abläuft. Kein "diesen Port haben wir gesperrt". Wenn ich einen Dienst brauche, installiere ich ihn. 
+Bezahlt wird allerdings auch mit Zeit. Aktualisieren, sichern, nachsehen, warum etwas klemmt: Das macht kein Anbieter für mich, dafür geht jede Woche ein wenig Zeit drauf. Und wenn mir die Leistung nicht reicht, muss ich Teile kaufen und einbauen, statt auf einen Knopf zu drücken.
 
-**Drittens: Zuverlässigkeit.** 46 Container klingt nach viel. Ist es aber nicht. Jeder Stack ist gekapselt. Wenn ein Dienst kaputt geht, betrifft es nur diesen einen Stack. Keine Kettenreaktion und auch kein Domino-Effekt. Die Ausfälle, die ich in der Cloud hatte, waren häufiger als die auf meinem Rechner. Ein Server, den ich kenne, ist stabiler als eine Infrastruktur, die ich nicht sehe.
+## Was ich dafür bekomme
 
-## Die andere Seite
+Ich entscheide, was läuft und wann es sich ändert. Niemand erhöht über Nacht den Preis oder stellt einen Dienst ein, an den ich mich gewöhnt habe.
 
-Klar, Cloud ist skalierbar. Ein Knopfdruck, und ich habe zehn Rechner mehr. Bei mir muss ich Hardware kaufen, einbauen und verkabeln. Und Wartung macht nicht der Anbieter, sondern ich. Das ist ein valider Punkt und ja, dafür braucht es in der Woche ein wenig Zeit.
+Wichtiger ist mir etwas anderes. Bei jedem Dienst weiß ich, wo ich nachsehen muss, wenn er streikt. In der Cloud wüsste ich nicht einmal, auf welchem Rechner mein Blog gerade liegt, und Störungen hatte ich dort häufiger als zu Hause.
 
-Aber für den Alltag eines Einzelbetreibers zählt Skalierung nicht. Was zählt, ist ein stabiler Dienst, den ich durchschaue. Ich kann jeden Container auf meinem Server erklären. Ich weiß, welche Logs wo liegen, wie ich ihn neustarte und was passiert, wenn er abstürzt. In der Cloud wüsste ich nicht mal, auf welchem Rechner mein Blog gerade läuft.
+## Für wen sich das lohnt
 
-## Fazit
-
-Eigene Server sind nicht mehr Arbeit. Sie sind mehr Kontrolle. Und Kontrolle ist der Grund, warum ich nachts ruhig schlafe.
-
-Wer in der Cloud startet, sollte wissen: Es geht auch ohne. Vielleicht sogar besser.
-
-→ [github.com/steff-sson/blog.weitzelnet.com](https://github.com/steff-sson/blog.weitzelnet.com)
-→ [github.com/steff-sson/blog-builder](https://github.com/steff-sson/blog-builder)
+Wer nur eine kleine Website braucht, ist mit einem gemieteten Platz besser bedient. Ein eigener Server lohnt sich, wenn mehrere Dienste zusammenkommen und dir das Basteln Spaß macht. Fang dann mit einem an, den du nicht dringend brauchst.

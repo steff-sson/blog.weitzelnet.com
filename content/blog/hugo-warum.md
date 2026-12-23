@@ -1,50 +1,35 @@
 ---
-title: "Warum Hugo das perfekte Framework für CI/CD ist – und damit auch für KI-Pipelines"
+title: "Warum ich diese Seite mit Hugo baue"
 date: 2026-05-27
+lastmod: 2026-12-23
 draft: false
-description: "Hugo ist nicht einfach 'nur ein SSG'. Seine Single-Binary-Philosophie macht es zum idealen Baustein für CI/CD – und damit für KI-Workflows."
+description: "WordPress war mir zu viel, Grav zu sperrig. Hugo ist ein einziges Programm, das aus Textdateien eine Website macht. Das hilft auch, wenn eine KI mitbaut."
 tags:
   - kommentar
 stand: laeuft
 zeichnung: stoppuhr
 ---
 
-Ich will eine einfache, moderne Webseite. Kein Schnick-Schnack. Kein Cookie-Banner, kein Tracking, kein Kontaktformular, das nur Spam sammelt. Einfach schreiben, veröffentlichen, fertig.
+Eine halbe Stunde habe ich einmal gebraucht, um ein Menü zu verschieben. Das war mit Grav, einem Baukasten für Websites, und danach wusste ich: So wird das nichts mit uns.
 
-WordPress war lange die erste Antwort. Aber WordPress heißt: zwanzig Plugins, tausend Themes, ständige Updates. Für eine Webseite, die nur Inhalte ausliefern soll, ist das zu viel.
+Dabei wollte ich nur schreiben und veröffentlichen, ohne Cookie-Banner und ohne ein Kontaktformular, das Spam einsammelt. WordPress wäre die naheliegende Antwort gewesen. Für eine Seite, die nur Texte zeigen soll, sind mir die vielen Erweiterungen und ihre ständigen Updates aber zu viel Pflege.
 
-Grav war einen Versuch wert. Aber das Template-System hat mich aufgehalten. Eine halbe Stunde nur, um das Menü zu verschieben. Für Leute ohne PHP-Kenntnisse ist Grav eine Sackgasse.
+## Ein Programm, ein Ordner
 
-KI-Website-Bauer klingen verlockend. Dem Modell sagen, was man will, und es baut. In der Praxis halluziniert es Komponenten, die es nicht gibt. Ich muss den Output jedes Mal reviewen. Das ist kein Workflow, das ist Korrekturlesen.
+Hugo nimmt meine Textdateien und macht daraus fertige Webseiten. Für diese hier braucht es auf meinem Rechner weniger als eine Sekunde. Heraus kommt ein Ordner, den ich auf jeden Webserver legen kann, und auf dem Server selbst muss dafür weder eine Datenbank noch PHP laufen.
 
-Dann kam Hugo.
+Hugo besteht aus einer einzigen Datei, die ich herunterlade und starte. Viele andere Werkzeuge holen sich vor jedem Bau erst Hunderte kleiner Pakete aus dem Netz. Das geht lange gut, bis eines davon nicht mehr zum Rest passt. Dann steht die Seite still, obwohl ich am Text gar nichts geändert habe.
 
-Ein Programm. Kein PHP, kein Node, keine Datenbank. Content in einfachem Text, Ausgabe als fertige HTML-Seiten. Hugo ist kein Framework im klassischen Sinne. Es ist ein Binary, das einmal läuft und fertig ist. Deshalb eignet es sich perfekt für Pipelines. Auch für KI-Workflows.
+## Warum das mit KI noch mehr zählt
 
-## Der Status quo
+An dieser Seite arbeitet eine KI mit. Sie schlägt etwas vor, baut die Seite, sieht sich das Ergebnis an und bessert nach. Zehn solcher Runden sind schnell beisammen, und wenn jede nur Sekunden dauert, bleibe ich dran.
 
-Die meisten Web-Frameworks brauchen heute npm, Node.js oder einen Runtime-Wechsler wie nvm. Lokal ist das okay. In einer Pipeline wird es zum Problem: Der Docker-Container installiert erst alle Abhängigkeiten. Der Cache muss warm sein. Die Node-Version muss exakt passen.
+Außerdem kann weniger schiefgehen. Die KI schreibt eine Textdatei, Hugo liest sie beim nächsten Bau. Taucht ein Fehler auf, muss ich ihn nur an zwei Stellen suchen.
 
-Ein Next.js-Build braucht erst `npm ci`, dann Build, dann Export. Zwanzig Sekunden nur für `npm ci`. Bei Hugo: Binary laden, ausführen, fertig.
+Fertige KI-Baukästen für Websites habe ich auch probiert. Sie erfanden Bausteine, die es nicht gab, und ich war vor allem mit Korrekturlesen beschäftigt.
 
-In KI-Pipelines wird das noch wichtiger. Ich lasse Sprachmodelle Inhalte generieren und direkt in den Bauprozess einspeisen. Jeder Schritt zwischen Modell und Ausgabe ist eine Fehlerquelle. Ein `node_modules`, das zur CI-Umgebung nicht passt, stoppt die ganze Pipeline.
+## Was Hugo nicht kann
 
-## Drei Argumente für Hugo
+Kommentare, eine Anmeldung oder ein Warenkorb gehören nicht dazu, weil die fertigen Seiten sich nicht mehr verändern. Wer so etwas braucht, muss einen weiteren Dienst anbinden oder nimmt gleich ein anderes System.
 
-**Erstens: Speed.** Hugo baut meine Website in etwa fünf Sekunden. Astro oder Next.js brauchen dreißig bis sechzig Sekunden – mit warmem Cache. Der Unterschied: Hugo muss keinen JavaScript-Bundel erstellen, kein SSR rendern, keine Datenbank abfragen. Es nimmt Markdown und spuckt HTML aus. In CI/CD summiert sich das über alle Umgebungen. Und wenn ich in einem KI-Workflow zehn Iterationen fahre, sind das schnell Minuten Unterschied.
-
-**Zweitens: Eine Dependency.** Hugo hat genau eine Abhängigkeit – Hugo. Kein `node_modules`, kein `npm install`, kein `nvm use`, kein `npx`. Deployment bedeutet: Binary runterladen, ausführen, fertig. Ich kann den Build in einen Docker-Scratch-Container legen oder direkt auf dem Host laufen lassen. In KI-Pipelines heißt das: deterministischer Build. Das Modell bekommt immer dieselbe Umgebung. Keine "works on my machine"-Probleme. Die Reproducibility, die Machine Learning eigentlich auszeichnet, gilt dann auch für den Output-Kanal.
-
-**Drittens: Statischer Output.** Hugo produziert HTML-Dateien. Kein Server-Side Rendering, keine Edge-Runtime, keine Datenbank-Connection, die im Build-Prozess leben muss. Ein Ordner mit HTML-Dateien auf der Platte. Das ist der einzige Output, den CI/CD braucht – und der einzige, den KI-Modelle zuverlässig generieren können. Ich kann LLM-Output als Markdown-Datei ablegen, Hugo liest sie beim nächsten Build, und fertig. Kein Parser, kein Renderer, keine API dazwischen.
-
-## Die andere Seite
-
-"Aber Hugo kann keine dynamischen Inhalte." Stimmt. Kommentare, Suche, Login? Alles Drittanbieter. Aber das ist kein Nachteil – es ist eine kluge Trennung. Jeder Dienst macht genau eine Sache. Die Pipeline bleibt einfach. Ich habe gelernt: Je klarer die Grenzen, desto stabiler das System. Hugo erzwingt diese Klarheit.
-
-## Fazit
-
-Das beste Framework für Pipelines ist das, das du nicht installieren musst. Hugo ist dieses Framework. Und je komplexer deine Pipeline wird – ob CI/CD oder KI – desto wertvoller wird diese Eigenschaft.
-
-Wer seinen nächsten Blog mit Next.js startet, sollte wissen: Es geht auch ohne node_modules. Vielleicht sogar besser.
-
-→ [Mehr dazu in meinem github-repo](https://github.com/steff-sson/blog.weitzelnet.com)
+Mir fehlt davon nichts. Wie die Seite gebaut ist, kannst du dir [auf GitHub ansehen](https://github.com/steff-sson/blog.weitzelnet.com).

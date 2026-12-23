@@ -1,5 +1,6 @@
 ---
-title: "taunus3-gartenbegehung"
+title: "Gartenbegehung"
+slug: "taunus3-gartenbegehung"
 date: 2026-04-29
 draft: false
 repo_url: "https://github.com/steff-sson/taunus3-gartenbegehung"
@@ -12,20 +13,12 @@ tech_stack:
   - systemd
 ki_hinweis: true
 stand: laeuft
-ergebnis: "87 Kleingärten · seit 2024 Produktivbetrieb"
-warum: "Papierformulare, handschriftlich ausgefüllt, jahrelang abgeheftet. Ein Kleingartenverein bat mich, das zu digitalisieren. Von der Anforderungsanalyse bis zum Systemd-Service – ein echtes Full-Stack-Projekt mit direktem Nutzen für Menschen."
+ergebnis: "87 Kleingärten, seit 2024 im Einsatz"
+warum: "Ein Kleingartenverein wollte seine Papierformulare loswerden. Jetzt landet jede Begehung gleich im Rechner."
 ---
 
-**taunus3-gartenbegehung** ist ein Full-Stack-Formular zur Dateneingabe von Gartenbegehungen, entwickelt für einen Kleingartenverein.
+Papierformulare, von Hand ausgefüllt und jahrelang abgeheftet: So hielt ein Kleingartenverein fest, was bei der Begehung der Gärten auffiel. Ob ich das digitalisieren könne, wollte der Verein wissen.
 
-## Features
+Seit 2024 füllt er stattdessen ein Formular auf einer Webseite aus. 87 Gärten sind erfasst, und zu jeder Begehung entsteht auf Wunsch ein PDF.
 
-- Dynamisches Formular (Felder aus CSV-Konfiguration)
-- PDF-Generierung aus Formulardaten
-- Jahrweise getrennte CSV-Datenhaltung
-- Produktions-Deployment mit Gunicorn + systemd
-- Vollständig über Konfigurationsdatei steuerbar
-
-## Entstehung
-
-Ein praktisches Projekt zur Digitalisierung eines vorher papierbasierten Prozesses – von der Anforderungsanalyse bis zum produktiven Einsatz.
+Welche Felder das Formular zeigt, steht in einer einfachen Tabelle. Ändert der Verein seine Fragen, muss niemand programmieren. Die Antworten liegen nach Jahren getrennt in eigenen Dateien.

@@ -11,19 +11,11 @@ tech_stack:
   - Trafilatura
 ki_hinweis: true
 ergebnis: "Intern im Test"
-warum: "Als Redakteur musste ich oft Webinhalte übernehmen. Copy-Paste zerstört Formatierung, und Conversion-Tools sind umständlich. Ich wollte: URL rein, Markdown raus – für Kollegen ohne Terminal."
+warum: "Webadresse rein, sauberer Text raus. Gedacht für alle, die Inhalte übernehmen und nicht mit der Kommandozeile arbeiten wollen."
 ---
 
-**html2md-flask** ist eine Flask-Webapp zur Extraktion von Webseiten-Hauptinhalten als Markdown.
+Wer Texte von Webseiten kopiert, bekommt das halbe Layout mit. Mich hat das oft genug geärgert, und die fertigen Umwandler waren mir zu umständlich.
 
-## Features
+Bei **html2md-flask** gibst du eine Adresse ein und siehst sofort den Text als Markdown, ohne Menüs und Fußzeile. Passt er, lädst du ihn als Datei herunter.
 
-- URL eingeben, Markdown-Vorschau erhalten
-- Extrahiert nur den Hauptinhalt (keine Navigation, kein Footer)
-- Download als .md-Datei
-- Docker-ready mit docker-compose
-- Automatischer Docker-Build via GitHub Actions
-
-## Entstehung
-
-Gedacht für Redakteure und Autoren, die schnell Inhalte von Webseiten in Markdown konvertieren müssen – ohne Kommandozeile.
+Das Werkzeug ist noch im Test. Du kannst es mit Docker auf einem eigenen Rechner starten.

@@ -27,3 +27,4 @@ tailwindcss-linux-x64
 # Dev artifacts
 .playwright-mcp/
 *.png
+!static/img/og-image.png

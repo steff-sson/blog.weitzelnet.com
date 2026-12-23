@@ -71,6 +71,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 a { color: var(--color-orange); text-underline-offset: 0.18em; text-decoration-thickness: 1.5px; }
 :focus-visible { outline: 3px solid var(--color-orange); outline-offset: 3px; border-radius: 6px 3px 7px 4px; }
 ::selection { background: var(--color-accent); color: #fff; }
+main:focus { outline: none; }
 
 .z {
   fill: var(--color-background);

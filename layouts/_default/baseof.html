@@ -1,7 +1,7 @@
 {{- $titel := printf "%s. %s" .Title .Site.Title -}}
 {{- if .IsHome }}{{ $titel = printf "%s. Basteleien von zu Hause" .Site.Title }}{{ end -}}
 {{- if eq .Kind "404" }}{{ $titel = printf "Seite nicht gefunden. %s" .Site.Title }}{{ end -}}
-{{- $beschreibung := .Description | default .Site.Params.description -}}
+{{- $beschreibung := .Description | default .Params.warum | default .Site.Params.description -}}
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -9,6 +9,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ $titel }}</title>
   <meta name="description" content="{{ $beschreibung }}">
+  {{ if ne .Kind "404" }}<link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:url" content="{{ .Permalink }}">{{ end }}
   <meta property="og:site_name" content="{{ .Site.Title }}">
   <meta property="og:title" content="{{ $titel }}">
   <meta property="og:description" content="{{ $beschreibung }}">

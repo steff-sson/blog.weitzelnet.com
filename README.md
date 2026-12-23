@@ -1,6 +1,6 @@
 # blog.weitzelnet.com
 
-Persönliche Markenseite + Projekt-Portfolio von Stefan Weitzel.
+Quellcode von „Läuft bei mir“, einem privaten Blog über Basteleien von zu Hause.
 Hugo + Tailwind CSS. Keine Cookies, kein Tracking.
 
 ## Voraussetzungen

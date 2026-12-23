@@ -1,6 +1,6 @@
 Ich bringe Geschichten mit Technik zusammen und Content dadurch auf ein neues Level.
 
-Ich bin Stefan. Managing Editor & Digital Innovator bei der GEW.
+Ich bin Managing Editor & Digital Innovator bei der GEW.
 Aber eigentlich bin ich jemand, der gerne Dinge zum Laufen bringt
 — ohne dass alle wissen müssen, wie das Innenleben funktioniert.
 

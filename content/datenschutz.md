@@ -8,7 +8,7 @@ draft: false
 ## Verantwortlicher
 
 Stefan Weitzel
-E-Mail: {{< email email="webmaster@weitzelnet.com" text="E-Mail senden" >}}
+E-Mail: {{< email >}}
 
 ---
 

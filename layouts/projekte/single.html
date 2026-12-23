@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article class="breite text">
-  <p class="kopfzeile">{{ with .Params.stand }}Stand: {{ index (dict "laeuft" "läuft" "laeuft-wieder" "läuft wieder" "hinkt" "hinkt" "sitzt" "sitzt" "liegt" "liegt") . | default . }}. {{ end }}{{ if .Params.ki_hinweis }}Entstanden mit KI-Unterstützung.{{ end }}</p>
+  <p class="kopfzeile">{{ with .Params.stand }}Stand: {{ partial "stand-wort.html" . }}. {{ end }}{{ if .Params.ki_hinweis }}Entstanden mit KI-Unterstützung.{{ end }}</p>
   <h1>{{ .Title }}</h1>
   {{ .Content }}
   {{ with .Params.tech_stack }}

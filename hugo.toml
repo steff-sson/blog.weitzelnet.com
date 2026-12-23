@@ -4,6 +4,7 @@ title = "Läuft bei mir"
 disableKinds = ["taxonomy", "term"]
 
 [params]
+  email = "webmaster@weitzelnet.com"
   description = "Meine Werkbank: was ich baue und was ich dabei lerne"
 
 [markup]

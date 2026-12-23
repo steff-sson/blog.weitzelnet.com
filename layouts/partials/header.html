@@ -6,7 +6,7 @@
     <ul>
       <li><a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ else if eq .Section "blog" }} aria-current="true"{{ end }}>Basteleien</a></li>
       <li><a href="{{ "projekte/" | relURL }}"{{ if eq .Section "projekte" }} aria-current="{{ if .IsSection }}page{{ else }}true{{ end }}"{{ end }}>Projekte</a></li>
-      <li>{{ partial "email-link" (dict "email" "webmaster@weitzelnet.com" "text" "Kontakt") }}</li>
+      <li><a href="mailto:{{ .Site.Params.email }}">Kontakt</a></li>
     </ul>
   </nav>
 </header>

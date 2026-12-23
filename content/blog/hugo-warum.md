@@ -4,8 +4,6 @@ date: 2026-05-27
 lastmod: 2026-12-23
 draft: false
 description: "WordPress war mir zu viel, Grav zu sperrig. Hugo ist ein einziges Programm, das aus Textdateien eine Website macht. Das hilft auch, wenn eine KI mitbaut."
-tags:
-  - kommentar
 stand: laeuft
 zeichnung: stoppuhr
 ---

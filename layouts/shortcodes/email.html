@@ -1,3 +1,1 @@
-{{- $email := .Get "email" | default "" -}}
-{{- $text := .Get "text" | default $email -}}
-{{- partial "email-link" (dict "email" $email "text" $text) -}}
+<a href="mailto:{{ .Site.Params.email }}">E-Mail senden</a>

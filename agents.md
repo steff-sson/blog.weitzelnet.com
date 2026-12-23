@@ -23,11 +23,12 @@ Quellcode von „Läuft bei mir“ (https://blog.weitzelnet.com), einem privaten
 |---|---|
 | `content/blog/`, `content/projekte/` | Artikel und Projektseiten |
 | `layouts/partials/zeichnungen/` | Figuren als SVG; Texte dazu in `zeichnungen-liste.html` |
-| `assets/css/main.css` | CSS-Quelle; `static/css/main.css` ist generiert und nicht versioniert |
+| `assets/css/main.css` | reines CSS, Hugo minifiziert es beim Bauen |
 
 Felder im Kopf einer Seite:
 
 - `description` (Blog) oder `warum` (Projekte): Beschreibung für Suchmaschinen
+- `einleitung`: Satz unter der Überschrift, nur bei Übersichten
 - `stand`: `laeuft`, `laeuft-wieder`, `hinkt`, `sitzt` oder `liegt`. Ehrlich vergeben.
 - `zeichnung`: Name der Figur, nur bei Blogartikeln
 - `ki_hinweis`, `tech_stack`, `repo_url`: nur bei Projekten
@@ -35,8 +36,6 @@ Felder im Kopf einer Seite:
 ## Bauen und veröffentlichen
 
 ```bash
-npm install
-npm run build:css
 hugo server      # Vorschau
 hugo --minify    # Ausgabe in public/
 ```

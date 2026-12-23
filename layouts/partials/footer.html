@@ -5,7 +5,7 @@
     <li><a href="#inhalt">Nach oben</a></li>
     <li><a href="{{ "impressum/" | relURL }}">Impressum</a></li>
     <li><a href="{{ "datenschutz/" | relURL }}">Datenschutz</a></li>
-    <li>{{ partial "email-link" (dict "email" "webmaster@weitzelnet.com" "text" "E-Mail senden") }}</li>
+    <li><a href="mailto:{{ .Site.Params.email }}">E-Mail senden</a></li>
     <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
     <li><a href="https://github.com/steff-sson" target="_blank" rel="noopener">GitHub</a></li>
   </ul>

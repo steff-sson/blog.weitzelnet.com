@@ -8,7 +8,7 @@ draft: false
 
 Stefan Weitzel
 
-E-Mail: {{< email email="webmaster@weitzelnet.com" text="E-Mail senden" >}}
+E-Mail: {{< email >}}
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 

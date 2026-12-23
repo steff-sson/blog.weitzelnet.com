@@ -3,13 +3,6 @@
 /resources/
 /.hugo_build.lock
 
-# Tailwind
-/static/css/main.css
-
-# Node.js
-node_modules/
-package-lock.json
-
 # Deployment — generierte Configs (werden von setup.sh erstellt)
 deployment/_output/
 
@@ -20,9 +13,6 @@ DEPLOYMENT.md
 # OS
 .DS_Store
 Thumbs.db
-
-# Binary
-tailwindcss-linux-x64
 
 # Dev artifacts
 .playwright-mcp/

@@ -29,13 +29,11 @@ fi
 
 echo ""
 echo "=== Zusammenfassung ==="
-TAILWIND="$REPO_DIR/tailwindcss-linux-x64"
 echo "Repository:        $REPO_DIR"
 echo "Webroot:           $WEB_DIR"
 echo "Webhook-Verz.:     $HOOK_DIR"
 echo "Benutzer:          $SVC_USER"
 echo "Domain:            $DOMAIN"
-echo "Tailwind-Pfad:     $TAILWIND"
 echo "Webhook-Secret:    $HOOK_SECRET"
 echo "Geheimer Pfad:     $SECRET_PATH"
 echo ""
@@ -59,16 +57,12 @@ LOG="[WEBHOOK-PFAD]/deploy.log"
 DOMAIN="[DOMAIN]"
 
 command -v git >/dev/null 2>&1         || { echo "FEHLER: git nicht gefunden" >&2; exit 1; }
-TAILWIND="[TAILWIND-PFAD]"
-test -x "$TAILWIND" || { echo "FEHLER: tailwindcss nicht gefunden unter $TAILWIND" >&2; exit 1; }
 command -v hugo >/dev/null 2>&1        || { echo "FEHLER: hugo nicht gefunden" >&2; exit 1; }
 
 echo "$(date): Deploy gestartet" >> "$LOG"
 
 cd "$REPO_DIR"
 git pull origin main >> "$LOG" 2>&1
-
-"$TAILWIND" -i ./assets/css/main.css -o ./static/css/main.css --minify >> "$LOG" 2>&1
 
 hugo --minify -d "$WEB_DIR" --baseURL "https://$DOMAIN" >> "$LOG" 2>&1
 
@@ -84,7 +78,6 @@ sed -i "s|\[REPO-PFAD\]|$REPO_DIR|g" "$OUTDIR/deploy.sh"
 sed -i "s|\[WWW-PFAD\]|$WEB_DIR|g" "$OUTDIR/deploy.sh"
 sed -i "s|\[WEBHOOK-PFAD\]|$HOOK_DIR|g" "$OUTDIR/deploy.sh"
 sed -i "s|\[DOMAIN\]|$DOMAIN|g" "$OUTDIR/deploy.sh"
-sed -i "s|\[TAILWIND-PFAD\]|$TAILWIND|g" "$OUTDIR/deploy.sh"
 chmod +x "$OUTDIR/deploy.sh"
 
 # ------------------------------------------------------------------

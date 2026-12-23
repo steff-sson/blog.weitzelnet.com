@@ -1,4 +1,3 @@
-{{- $woerter := dict "laeuft" "läuft" "laeuft-wieder" "läuft wieder" "hinkt" "hinkt" "sitzt" "sitzt" "liegt" "liegt" -}}
 {{- with .Params.stand -}}
-<span class="stand">{{ if isset $woerter . }}<svg class="z stand-bild" viewBox="0 0 24 24" aria-hidden="true"><use href="#s-{{ . }}"/></svg>{{ end }}<span class="hand"><span class="nur-vorlesen">Stand: </span>{{ index $woerter . | default . }}</span></span>
+<span class="stand"><svg class="z stand-bild" viewBox="0 0 24 24" aria-hidden="true"><use href="#s-{{ . }}"/></svg><span class="hand"><span class="nur-vorlesen">Stand: </span>{{ partial "stand-wort.html" . }}</span></span>
 {{- end -}}

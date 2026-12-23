@@ -2,6 +2,7 @@
 <div class="breite">
   <div class="tagebuch tagebuch-seite">
     <h1>{{ .Title }}</h1>
+    {{ with .Params.einleitung }}<p class="einleitung">{{ . }}</p>{{ end }}
     {{ range .Pages }}{{ partial "eintrag.html" (dict "seite" . "ebene" 2) }}{{ end }}
   </div>
 </div>

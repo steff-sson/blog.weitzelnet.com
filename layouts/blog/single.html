@@ -2,7 +2,7 @@
 {{ $zeichnungen := partial "zeichnungen-liste.html" . }}
 {{ $name := .Params.zeichnung | default "" }}
 <article class="breite text">
-  <p class="kopfzeile">{{ with .Params.stand }}Stand: {{ index (dict "laeuft" "läuft" "laeuft-wieder" "läuft wieder" "hinkt" "hinkt" "sitzt" "sitzt" "liegt" "liegt") . | default . }}. {{ end }}Lesezeit {{ .ReadingTime }} {{ if eq .ReadingTime 1 }}Minute{{ else }}Minuten{{ end }}. {{ partial "datum.html" .Date }}</p>
+  <p class="kopfzeile">{{ with .Params.stand }}Stand: {{ partial "stand-wort.html" . }}. {{ end }}Lesezeit {{ .ReadingTime }} {{ if eq .ReadingTime 1 }}Minute{{ else }}Minuten{{ end }}. {{ partial "datum.html" .Date }}</p>
   <h1>{{ .Title }}</h1>
   {{ with .Description }}<p class="vorspann">{{ . }}</p>{{ end }}
   {{ if isset $zeichnungen $name }}

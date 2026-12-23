@@ -4,8 +4,6 @@ date: 2026-07-01
 lastmod: 2026-12-23
 draft: false
 description: "Eine Cloud-Rechnung brachte mich dazu, Filme, Dateien und Passwörter auf einen eigenen Rechner zu holen. Was das bringt und was es kostet."
-tags:
-  - kommentar
 stand: laeuft
 zeichnung: kisten
 ---

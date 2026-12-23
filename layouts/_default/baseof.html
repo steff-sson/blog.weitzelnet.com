@@ -21,10 +21,10 @@
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
   <link rel="preload" href="{{ "fonts/young-serif-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ "fonts/alegreya-sans-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}?v=7">
+  {{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
   <link rel="icon" type="image/svg+xml" href="{{ "img/favicon.svg" | relURL }}">
   {{ with .Site.Home.OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .RelPermalink }}">{{ end }}
-  <script src="{{ "js/main.js" | relURL }}?v=3" defer></script>
+  {{ with resources.Get "js/main.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
 </head>
 <body>
   {{ partial "sprite.html" . }}

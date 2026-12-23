@@ -1,7 +1,7 @@
 {{- $seiten := .RegularPages -}}
 {{- $titel := .Site.Title -}}
 {{- if .IsHome -}}
-{{- $seiten = .Site.RegularPages -}}
+{{- $seiten = where .Site.RegularPages "Section" "in" (slice "blog" "projekte") -}}
 {{- else -}}
 {{- $titel = printf "%s: %s" .Title .Site.Title -}}
 {{- end -}}

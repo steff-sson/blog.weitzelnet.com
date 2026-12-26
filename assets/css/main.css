@@ -24,20 +24,6 @@
   --wn-code-max-height: 24rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --color-background: #161314;
-    --color-surface-light: #272223;
-    --color-border: #413a3b;
-    --color-text: #f6f3f1;
-    --color-text-muted: #bab2b4;
-    --color-accent: #cf3715;
-    --color-orange: #ff7e5e;
-    --shadow-card: 3px 4px 0 0 rgb(0 0 0 / 0.5);
-  }
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
